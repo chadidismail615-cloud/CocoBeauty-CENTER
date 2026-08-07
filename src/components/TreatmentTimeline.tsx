@@ -1,9 +1,23 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { useState } from "react";
 import { TREATMENTS } from "@/data/treatments";
 import { getDict } from "@/i18n/dictionaries";
 import type { Locale } from "@/lib/business";
+
+const MotionLink = motion(Link);
+
+/** Placeholder imagery keyed by treatment id. Swap for self-hosted photos before launch. */
+const TREATMENT_PHOTO: Record<string, string> = {
+  "manucure-russe": "1604654894610-df63bc536371",
+  "nail-art": "1620331311520-246422fd82f9",
+  "medical-pedicure": "1632345031435-8727f6897d53",
+  "lash-lift": "1583241800698-7c4d52cdde3d",
+  "brow-design": "1559599101-f09722fb4948",
+  "soin-eclat": "1570172619644-dfd03ed5d881",
+  "cocon-vip": "1540555700478-4be289fbecef",
+};
 
 export default function TreatmentTimeline({ locale }: { locale: Locale }) {
   const d = getDict(locale);
@@ -48,14 +62,14 @@ export default function TreatmentTimeline({ locale }: { locale: Locale }) {
         {/* horizontal scroll timeline */}
         <div className="flex gap-5 overflow-x-auto hide-scrollbar pb-6 -mx-6 px-6 md:-mx-10 md:px-10 snap-x snap-mandatory">
           {TREATMENTS.map((t) => (
-            <motion.button
+            <MotionLink
               key={t.id}
+              href={`/${locale}/soins/${t.slug}`}
               onMouseEnter={() => setActive(t)}
               onFocus={() => setActive(t)}
-              onClick={() => setActive(t)}
               whileHover={{ y: -8 }}
               transition={{ type: "spring", stiffness: 200, damping: 22 }}
-              className={`relative shrink-0 snap-center text-start rounded-3xl overflow-hidden group elevate ${
+              className={`relative shrink-0 snap-center text-start rounded-3xl overflow-hidden group elevate block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/70 ${
                 active.id === t.id ? "ring-1 ring-champagne/40" : "ring-1 ring-alabaster/8"
               }`}
               style={{
@@ -67,18 +81,11 @@ export default function TreatmentTimeline({ locale }: { locale: Locale }) {
               <div
                 className="absolute inset-0 opacity-95 group-hover:opacity-100 transition-opacity duration-1000"
                 style={{
-                  backgroundImage: `url(${t.image || `https://images.unsplash.com/photo-${
-                    {
-                      manicure: "1604654894610-df63bc536371",
-                      facial: "1570172619644-dfd03ed5d881",
-                      lash: "1583241800698-7c4d52cdde3d",
-                      brows: "1559599101-f09722fb4948",
-                      pedicure: "1632345031435-8727f6897d53",
-                      hair: "1560066984-138dadb4c035",
-                      makeup: "1620331311520-246422fd82f9",
-                      spa: "1540555700478-4be289fbecef",
-                    }[t.id as string] || "1487412947147-5cebf100ffc2"
-                  }?auto=format&fit=crop&w=900&q=80`})`,
+                  // TODO(pre-launch): replace with real salon photography in /public.
+                  // Keys are keyed on treatment id — keep in sync with data/treatments.ts.
+                  backgroundImage: `url(https://images.unsplash.com/photo-${
+                    TREATMENT_PHOTO[t.id] ?? "1487412947147-5cebf100ffc2"
+                  }?auto=format&fit=crop&w=900&q=80)`,
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   filter: "contrast(1.04) saturate(1.05)",
@@ -104,7 +111,7 @@ export default function TreatmentTimeline({ locale }: { locale: Locale }) {
                   </div>
                 </div>
               </div>
-            </motion.button>
+            </MotionLink>
           ))}
         </div>
       </div>

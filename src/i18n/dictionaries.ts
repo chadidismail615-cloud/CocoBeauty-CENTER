@@ -31,7 +31,7 @@ export const DICT = {
     reviews: {
       eyebrow: "Voix de nos clientes",
       title: "Cinq étoiles, sans exception",
-      sub: "Extraits réels de nos avis Google.",
+      sub: "Le style d'expérience que nous visons à chaque rituel.",
     },
     contact: {
       eyebrow: "Nous trouver",
@@ -41,6 +41,19 @@ export const DICT = {
       tomorrow: "demain à",
       callUs: "Nous appeler",
       whatsapp: "WhatsApp concierge",
+    },
+    soins: {
+      breadcrumbHome: "Accueil",
+      breadcrumbHub: "Soins",
+      hubEyebrow: "L'Atelier des Soins",
+      hubTitle: "Chaque rituel, en détail",
+      hubLede: "Sept protocoles, une seule exigence : la précision. Choisissez un soin pour son détail complet, sa durée et son tarif.",
+      backToHub: "Tous les soins",
+      detailEyebrow: "Rituel signature",
+      duration: "Durée",
+      from: "À partir de",
+      bookThis: "Réserver ce soin",
+      related: "Vous aimerez aussi",
     },
     concierge: {
       open: "Concierge",
@@ -92,7 +105,7 @@ export const DICT = {
     reviews: {
       eyebrow: "From our guests",
       title: "Five stars, without exception",
-      sub: "Real excerpts from our Google reviews.",
+      sub: "The kind of experience we aim for with every ritual.",
     },
     contact: {
       eyebrow: "Find us",
@@ -102,6 +115,19 @@ export const DICT = {
       tomorrow: "tomorrow at",
       callUs: "Call us",
       whatsapp: "WhatsApp concierge",
+    },
+    soins: {
+      breadcrumbHome: "Home",
+      breadcrumbHub: "Treatments",
+      hubEyebrow: "The Treatment Atelier",
+      hubTitle: "Every ritual, in detail",
+      hubLede: "Seven protocols, one standard: precision. Choose a treatment for its full detail, duration and price.",
+      backToHub: "All treatments",
+      detailEyebrow: "Signature ritual",
+      duration: "Duration",
+      from: "From",
+      bookThis: "Book this treatment",
+      related: "You may also like",
     },
     concierge: {
       open: "Concierge",
@@ -153,7 +179,7 @@ export const DICT = {
     reviews: {
       eyebrow: "أصوات عميلاتنا",
       title: "خمس نجوم، بلا استثناء",
-      sub: "مقتطفات حقيقية من تقييمات Google.",
+      sub: "نوع التجربة التي نسعى إليها في كل جلسة.",
     },
     contact: {
       eyebrow: "تجدوننا هنا",
@@ -163,6 +189,19 @@ export const DICT = {
       tomorrow: "غدًا في",
       callUs: "اتصلي بنا",
       whatsapp: "واتساب كونسيرج",
+    },
+    soins: {
+      breadcrumbHome: "الرئيسية",
+      breadcrumbHub: "العلاجات",
+      hubEyebrow: "ورشة العلاجات",
+      hubTitle: "كل طقس، بالتفصيل",
+      hubLede: "سبعة بروتوكولات، ومعيار واحد: الدقة. اختاري علاجًا لمعرفة تفاصيله الكاملة ومدته وسعره.",
+      backToHub: "كل العلاجات",
+      detailEyebrow: "طقس مميز",
+      duration: "المدة",
+      from: "ابتداءً من",
+      bookThis: "احجزي هذا العلاج",
+      related: "قد يعجبك أيضًا",
     },
     concierge: {
       open: "كونسيرج",

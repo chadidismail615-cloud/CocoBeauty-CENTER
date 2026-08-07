@@ -39,7 +39,7 @@ export default function ReviewsMarquee({ locale }: { locale: Locale }) {
                   <div>
                     <div className="text-sm text-alabaster">{r.name}</div>
                     <div className="text-[10px] tracking-whisper uppercase text-alabaster/40">
-                      {r.service} · Google
+                      {r.service}
                     </div>
                   </div>
                   <div className="ml-auto text-champagne text-xs tracking-wider">★★★★★</div>

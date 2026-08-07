@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
     keywords: s.kw as unknown as string[],
     alternates: {
       canonical: `/${params.locale}`,
-      languages: { fr: "/fr", en: "/en", ar: "/ar" },
+      languages: { fr: "/fr", en: "/en", ar: "/ar", "x-default": "/fr" },
     },
     openGraph: {
       title: s.title,
@@ -45,6 +45,11 @@ export async function generateMetadata({ params }: { params: { locale: Locale } 
       type: "website",
       locale: params.locale,
       siteName: BUSINESS.name,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: s.title,
+      description: s.description,
     },
   };
 }

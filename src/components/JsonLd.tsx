@@ -35,7 +35,10 @@ export default function JsonLd({ locale }: { locale: Locale }) {
         closes: "19:00",
       },
     ],
-    aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "287" },
+    // NOTE: `aggregateRating` intentionally omitted. Emitting review counts/ratings that
+    // aren't backed by real, verifiable reviews violates Google's structured-data policy
+    // and risks a manual action. Re-add ONLY when wired to live Google Business Profile
+    // data (see src/data/reviewsData.ts).
     sameAs: [BUSINESS.socials.instagram, BUSINESS.socials.whatsapp],
     areaServed: { "@type": "City", name: "Casablanca" },
     makesOffer: [

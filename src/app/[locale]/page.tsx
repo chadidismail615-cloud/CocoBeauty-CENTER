@@ -18,12 +18,14 @@ export default function LocaleHome({ params }: { params: { locale: Locale } }) {
   return (
     <>
       <Navigation locale={params.locale} />
-      <Hero3D locale={params.locale} />
-      <TreatmentTimeline locale={params.locale} />
-      <BeforeAfterReveal locale={params.locale} />
-      <TeamSection locale={params.locale} />
-      <ReviewsMarquee locale={params.locale} />
-      <ContactMap locale={params.locale} />
+      <main id="main-content">
+        <Hero3D locale={params.locale} />
+        <TreatmentTimeline locale={params.locale} />
+        <BeforeAfterReveal locale={params.locale} />
+        <TeamSection locale={params.locale} />
+        <ReviewsMarquee locale={params.locale} />
+        <ContactMap locale={params.locale} />
+      </main>
       <Footer locale={params.locale} />
     </>
   );

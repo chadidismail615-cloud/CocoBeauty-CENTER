@@ -14,7 +14,9 @@ export function middleware(req: NextRequest) {
 
   const accept = req.headers.get("accept-language") ?? "";
   const matched = LOCALES.find((l) => accept.toLowerCase().startsWith(l)) ?? DEFAULT;
-  return NextResponse.redirect(new URL(`/${matched}${pathname}`, req.url));
+  // 308 (permanent) rather than the default 307: the un-prefixed path is never a real
+  // destination, so search engines should consolidate equity onto the locale URL.
+  return NextResponse.redirect(new URL(`/${matched}${pathname}`, req.url), 308);
 }
 
 export const config = { matcher: ["/((?!_next|api|.*\\..*).*)"] };

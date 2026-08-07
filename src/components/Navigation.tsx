@@ -33,10 +33,11 @@ export default function Navigation({ locale }: { locale: Locale }) {
         </Link>
 
         <ul className="hidden md:flex items-center gap-7 text-[13px] uppercase tracking-whisper text-alabaster/80">
-          <li><a href="#treatments" className="hover:text-champagne transition-colors">{dict.nav.treatments}</a></li>
-          <li><a href="#team" className="hover:text-champagne transition-colors">{dict.nav.team}</a></li>
-          <li><a href="#reviews" className="hover:text-champagne transition-colors">{dict.nav.reviews}</a></li>
-          <li><a href="#contact" className="hover:text-champagne transition-colors">{dict.nav.contact}</a></li>
+          <li><Link href={`/${locale}/soins`} className="hover:text-champagne transition-colors">{dict.nav.treatments}</Link></li>
+          {/* Absolute, not bare anchors — these must also work from /soins/* pages. */}
+          <li><Link href={`/${locale}#team`} className="hover:text-champagne transition-colors">{dict.nav.team}</Link></li>
+          <li><Link href={`/${locale}#reviews`} className="hover:text-champagne transition-colors">{dict.nav.reviews}</Link></li>
+          <li><Link href={`/${locale}#contact`} className="hover:text-champagne transition-colors">{dict.nav.contact}</Link></li>
         </ul>
 
         <div className="flex items-center gap-2 md:gap-3">
