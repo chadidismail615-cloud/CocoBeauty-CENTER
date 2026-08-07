@@ -78,7 +78,7 @@ export default function SoinsHub({ params }: { params: { locale: Locale } }) {
           <div className="mt-10 md:mt-14 max-w-3xl">
             <div className="flex items-center gap-3 mb-5">
               <span aria-hidden="true" className="h-px w-10 bg-bronze" />
-              <span className="meta text-bronze">{d.soins.hubEyebrow}</span>
+              <span className="meta text-bronze-text">{d.soins.hubEyebrow}</span>
             </div>
             <h1
               className="font-serif text-espresso leading-[0.95] tracking-editorial text-balance"

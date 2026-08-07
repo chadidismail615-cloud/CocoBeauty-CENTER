@@ -26,7 +26,7 @@ export default function BeforeAfterReveal({ locale }: { locale: Locale }) {
         <div className="max-w-2xl mb-14 md:mb-20">
           <div className="flex items-center gap-3 mb-5">
             <span className="h-px w-10 bg-bronze" />
-            <span className="meta text-bronze">{d.reveal.eyebrow}</span>
+            <span className="meta text-bronze-text">{d.reveal.eyebrow}</span>
           </div>
           <h2
             className="font-serif italic text-espresso leading-[0.95] tracking-editorial"

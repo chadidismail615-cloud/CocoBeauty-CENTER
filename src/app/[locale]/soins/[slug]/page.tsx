@@ -106,7 +106,7 @@ export default function TreatmentPage({ params }: { params: Params }) {
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3 mb-5">
                 <span className="h-px w-10 bg-bronze" />
-                <span className="meta text-bronze">
+                <span className="meta text-bronze-text">
                   {d.soins.detailEyebrow}
                 </span>
               </div>
@@ -121,7 +121,7 @@ export default function TreatmentPage({ params }: { params: Params }) {
               </p>
 
               <section className="mt-14">
-                <h2 className="meta text-bronze mb-6">
+                <h2 className="meta text-bronze-text mb-6">
                   {locale === "ar"
                     ? "مراحل الجلسة"
                     : locale === "en"
@@ -134,7 +134,7 @@ export default function TreatmentPage({ params }: { params: Params }) {
                       key={i}
                       className="flex gap-6 py-5 border-b border-bronze/20 items-baseline"
                     >
-                      <span className="meta text-bronze tabular-nums shrink-0">
+                      <span className="meta text-bronze-text tabular-nums shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="text-espresso-soft leading-relaxed">
@@ -197,7 +197,7 @@ export default function TreatmentPage({ params }: { params: Params }) {
           {/* Related — keeps the silo internally linked */}
           {related.length > 0 && (
             <section className="mt-24 md:mt-32 pt-12 border-t border-bronze/20">
-              <h2 className="meta text-bronze mb-8">
+              <h2 className="meta text-bronze-text mb-8">
                 {d.soins.related}
               </h2>
               <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">

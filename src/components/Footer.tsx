@@ -8,7 +8,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       <div className="max-w-[1320px] mx-auto px-6 md:px-10 py-16 md:py-24 grid grid-cols-2 md:grid-cols-12 gap-10">
         <div className="col-span-2 md:col-span-5">
           <div className="font-serif italic text-espresso text-4xl md:text-5xl tracking-editorial">Coco</div>
-          <div className="meta text-bronze mt-1">Beauty Bar · Casablanca</div>
+          <div className="meta text-bronze-text mt-1">Beauty Bar · Casablanca</div>
           <p className="mt-6 text-espresso-muted text-sm max-w-sm leading-relaxed">
             {BUSINESS.tagline[locale]}.
           </p>
@@ -32,8 +32,8 @@ export default function Footer({ locale }: { locale: Locale }) {
           <a href={`tel:${BUSINESS.phone}`} className="block text-cherry font-serif italic text-lg">
             {BUSINESS.phoneDisplay}
           </a>
-          <a href={BUSINESS.socials.instagram} className="block text-sm text-espresso-soft mt-2 hover:text-bronze">Instagram</a>
-          <a href={BUSINESS.socials.whatsapp} className="block text-sm text-espresso-soft mt-1 hover:text-bronze">WhatsApp</a>
+          <a href={BUSINESS.socials.instagram} className="block text-sm text-espresso-soft mt-2 hover:text-bronze-text">Instagram</a>
+          <a href={BUSINESS.socials.whatsapp} className="block text-sm text-espresso-soft mt-1 hover:text-bronze-text">WhatsApp</a>
         </div>
       </div>
       <div className="border-t border-bronze/20">

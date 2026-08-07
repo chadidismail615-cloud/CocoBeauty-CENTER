@@ -58,7 +58,7 @@ export default function BookingCalendar({ locale }: { locale: Locale }) {
     <div className="rounded-3xl glass p-6 md:p-8">
       <div className="flex items-center justify-between mb-5">
         <h3 className="font-serif italic text-espresso text-2xl">Réserver</h3>
-        <span className="meta text-bronze">
+        <span className="meta text-bronze-text">
           {BUSINESS.priceRange}
         </span>
       </div>

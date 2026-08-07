@@ -17,7 +17,7 @@ export default function ContactMap({ locale }: { locale: Locale }) {
         <div className="lg:col-span-5">
           <div className="flex items-center gap-3 mb-5">
             <span className="h-px w-10 bg-bronze" />
-            <span className="meta text-bronze">{d.contact.eyebrow}</span>
+            <span className="meta text-bronze-text">{d.contact.eyebrow}</span>
           </div>
           <h2
             className="font-serif italic text-espresso leading-[0.95] tracking-editorial"
@@ -53,7 +53,7 @@ export default function ContactMap({ locale }: { locale: Locale }) {
             <a href={`tel:${BUSINESS.phone}`} className="rounded-full bg-cherry text-linen px-6 py-3 meta hover:bg-bronze transition-colors duration-500">
               {d.contact.callUs}
             </a>
-            <a href={BUSINESS.socials.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full border border-espresso/20 text-espresso px-6 py-3 meta hover:border-bronze hover:text-bronze transition-colors duration-500">
+            <a href={BUSINESS.socials.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full border border-espresso/20 text-espresso px-6 py-3 meta hover:border-bronze hover:text-bronze-text transition-colors duration-500">
               {d.contact.whatsapp}
             </a>
           </div>
@@ -77,7 +77,7 @@ export default function ContactMap({ locale }: { locale: Locale }) {
               <a
                 href={`https://www.google.com/maps/dir/?api=1&destination=${BUSINESS.geo.lat},${BUSINESS.geo.lng}`}
                 target="_blank" rel="noopener noreferrer"
-                className="meta text-bronze hover:text-espresso transition"
+                className="meta text-bronze-text hover:text-espresso transition"
               >
                 Itinéraire →
               </a>

@@ -5,11 +5,15 @@
 :root {
   --linen: #faf7f2;
   --linen-deep: #f3ede2;
-  --espresso: #1a1412;
-  --espresso-soft: #4a3f3a;
+  /* Dark warm taupe — softer than the previous obsidian #1A1412 */
+  --espresso: #3d302a;
+  --espresso-soft: #5c4a40;
   --espresso-muted: #6e615a;
   --cherry: #4a0e17;
-  --bronze: #c5a059;
+  /* Decorative champagne; --bronze-text is the AA-safe tone for actual text */
+  --bronze: #b9a075;
+  --bronze-text: #8a7043;
+  --blush: #b08585;
 }
 
 html {
@@ -71,7 +75,7 @@ body {
     font-weight: 500;
   }
 
-  .champagne-text { color: var(--bronze); }
+  .champagne-text { color: var(--bronze-text); }
   .champagne-gradient {
     background: linear-gradient(135deg, #d8be8d 0%, #c5a059 60%, #b89569 100%);
   }

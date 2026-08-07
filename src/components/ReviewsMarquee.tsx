@@ -11,7 +11,7 @@ export default function ReviewsMarquee({ locale }: { locale: Locale }) {
       <div className="max-w-[1320px] mx-auto px-6 md:px-10 mb-14 md:mb-20">
         <div className="flex items-center gap-3 mb-5">
           <span className="h-px w-10 bg-bronze" />
-          <span className="meta text-bronze">{d.reviews.eyebrow}</span>
+          <span className="meta text-bronze-text">{d.reviews.eyebrow}</span>
         </div>
         <div className="flex items-end justify-between flex-wrap gap-6">
           <h2
@@ -42,7 +42,7 @@ export default function ReviewsMarquee({ locale }: { locale: Locale }) {
                       {r.service}
                     </div>
                   </div>
-                  <div className="ml-auto text-bronze text-xs tracking-wider">★★★★★</div>
+                  <div className="ml-auto text-bronze-text text-xs tracking-wider">★★★★★</div>
                 </div>
                 <p
                   className="font-serif italic text-espresso-soft leading-relaxed text-[17px]"

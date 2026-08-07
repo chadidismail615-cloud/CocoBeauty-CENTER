@@ -38,7 +38,7 @@ export default function ServiceCard({
           {/* Number */}
           <span
             aria-hidden="true"
-            className="md:col-span-1 font-serif text-2xl text-bronze tabular-nums leading-none"
+            className="md:col-span-1 font-serif text-2xl text-bronze-text tabular-nums leading-none"
           >
             {String(index + 1).padStart(2, "0")}
           </span>

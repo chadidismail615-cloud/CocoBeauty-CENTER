@@ -11,10 +11,11 @@ const config: Config = {
           deep: "#F3EDE2",
           card: "#FFFDFA",
         },
-        /* Primary text — deep obsidian espresso */
+        /* Primary text — dark warm taupe (softer than the old obsidian) */
         espresso: {
-          DEFAULT: "#1A1412",
-          soft: "#4A3F3A",
+          DEFAULT: "#3D302A",
+          deep: "#2E2420",
+          soft: "#5C4A40",
           muted: "#6E615A",
         },
         /* Brand — deep cherry velvet */
@@ -23,11 +24,23 @@ const config: Config = {
           hover: "#32080E",
           tint: "#6B1F2B",
         },
-        /* Metallic — muted antique bronze */
+        /* Metallic — antique champagne, split by purpose.
+           DEFAULT/soft are DECORATIVE ONLY (hairlines, stars, borders): contrast
+           rules do not apply to non-text. Anything that renders as TEXT must use
+           `bronze-text`, which clears WCAG AA at 4.39:1 — the bright #C5A059 was
+           2.30:1 and failed for the small uppercase labels it was being used on. */
         bronze: {
-          DEFAULT: "#C5A059",
-          deep: "#B89569",
+          DEFAULT: "#B9A075",
           soft: "#D8BE8D",
+          text: "#8A7043",
+          deep: "#7A6238",
+        },
+        /* Feminine blush for the emphasised headline word.
+           DEFAULT meets AA for large text (3.00:1); `light` is the softer
+           #CFA9A9 (1.98:1) — decorative grade, below AA. */
+        blush: {
+          DEFAULT: "#B08585",
+          light: "#CFA9A9",
         },
 
         /* ---- Legacy aliases -------------------------------------------------
@@ -36,8 +49,8 @@ const config: Config = {
            instead of stranding them on the old cream/gold scheme. Remove these
            once every component has been migrated to the names above. */
         velvet: { DEFAULT: "#FAF7F2", 50: "#FFFDFA", 100: "#F3EDE2", 900: "#EDE4D6" },
-        alabaster: { DEFAULT: "#1A1412", warm: "#4A3F3A" },
-        champagne: { DEFAULT: "#C5A059", deep: "#B89569", light: "#D8BE8D" },
+        alabaster: { DEFAULT: "#3D302A", warm: "#5C4A40" },
+        champagne: { DEFAULT: "#8A7043", deep: "#7A6238", light: "#D8BE8D" },
         rose: { emerald: "#6B1F2B", smoke: "#4A0E17" },
       },
       fontFamily: {
@@ -72,6 +85,10 @@ const config: Config = {
         "float-slow": "float 14s ease-in-out infinite",
         "liquid-pulse": "liquid-pulse 4s ease-in-out infinite",
         "halo": "halo 3.6s ease-in-out infinite",
+        "silk-a": "silk-a 34s ease-in-out infinite",
+        "silk-b": "silk-b 46s ease-in-out infinite",
+        "silk-c": "silk-c 28s ease-in-out infinite",
+        "shimmer-drift": "shimmer-drift 26s linear infinite",
       },
       keyframes: {
         marquee: {
@@ -97,6 +114,27 @@ const config: Config = {
         halo: {
           "0%, 100%": { opacity: "0.45", transform: "scale(1)" },
           "50%": { opacity: "0.9", transform: "scale(1.06)" },
+        },
+        /* Silk backdrop: three offset drifts at different speeds/scales read as
+           folds moving through each other. Transform/opacity only — no repaints. */
+        "silk-a": {
+          "0%, 100%": { transform: "translate3d(0,0,0) scale(1.15) rotate(0deg)" },
+          "50%": { transform: "translate3d(-6%,4%,0) scale(1.32) rotate(8deg)" },
+        },
+        "silk-b": {
+          "0%, 100%": { transform: "translate3d(0,0,0) scale(1.25) rotate(0deg)" },
+          "50%": { transform: "translate3d(7%,-5%,0) scale(1.1) rotate(-10deg)" },
+        },
+        "silk-c": {
+          "0%, 100%": { transform: "translate3d(0,0,0) scale(1.1)", opacity: "0.55" },
+          "50%": { transform: "translate3d(4%,6%,0) scale(1.3)", opacity: "0.85" },
+        },
+        /* Rose-gold dust drifting across the folds. */
+        "shimmer-drift": {
+          "0%": { transform: "translate3d(0,0,0)", opacity: "0" },
+          "12%": { opacity: "0.85" },
+          "88%": { opacity: "0.7" },
+          "100%": { transform: "translate3d(3%,-42%,0)", opacity: "0" },
         },
       },
       transitionTimingFunction: {

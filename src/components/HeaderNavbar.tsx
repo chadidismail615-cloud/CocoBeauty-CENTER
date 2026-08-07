@@ -60,7 +60,7 @@ export default function HeaderNavbar({ locale }: { locale: Locale }) {
           <span className="font-serif font-bold text-2xl md:text-[26px] text-espresso tracking-editorial leading-none">
             Coco
           </span>
-          <span className="meta text-bronze hidden sm:inline">Beauty Bar</span>
+          <span className="meta text-bronze-text hidden sm:inline">Beauty Bar</span>
         </Link>
 
         {/* Desktop links */}
@@ -74,19 +74,32 @@ export default function HeaderNavbar({ locale }: { locale: Locale }) {
                 href={item.href}
                 onMouseEnter={() => setHovered(item.href)}
                 onFocus={() => setHovered(item.href)}
-                className="meta text-espresso-soft hover:text-espresso transition-colors duration-300 py-2 block focus-ring"
+                className="relative z-10 block px-4 py-2 meta text-espresso-soft transition-colors duration-300 hover:text-cherry focus-ring"
               >
                 {item.label}
               </Link>
+
+              {/* Ink bloom: a soft blush wash spreading from the centre like a
+                  drop on paper, plus a hairline settling underneath it. */}
               <AnimatePresence>
                 {hovered === item.href && (
                   <motion.span
-                    layoutId="nav-underline"
-                    className="absolute -bottom-0.5 inset-x-0 h-px bg-cherry"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    key="bloom"
+                    aria-hidden="true"
+                    initial={{ opacity: 0, scale: 0.55 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-x-0 -inset-y-1 rounded-full bg-blush/18 blur-[2px]"
                   />
                 )}
               </AnimatePresence>
+              <span
+                aria-hidden="true"
+                className={`absolute -bottom-0.5 inset-x-3 h-px origin-center bg-cherry transition-transform duration-500 ease-liquid ${
+                  hovered === item.href ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
             </li>
           ))}
         </ul>

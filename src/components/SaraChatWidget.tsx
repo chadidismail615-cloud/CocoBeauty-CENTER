@@ -89,7 +89,7 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.97 }}
         aria-label={d.sara.trigger}
-        className={`fixed bottom-6 z-50 ${
+        className={`fixed bottom-6 z-50 max-w-[calc(100vw-3rem)] ${
           isRtl ? "left-6" : "right-6"
         } ${open ? "pointer-events-none opacity-0" : "opacity-100"} transition-opacity duration-300 focus-ring rounded-full`}
       >
@@ -101,7 +101,12 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
           />
           <span className="relative inline-flex items-center gap-2.5">
             <Sparkles size={15} strokeWidth={1.5} className="text-cherry" aria-hidden="true" />
-            <span className="meta text-espresso">{d.sara.trigger}</span>
+            {/* Label collapses to the name alone on narrow screens so the pill
+                can never run past the viewport edge. */}
+            <span className="meta text-espresso whitespace-nowrap">
+              <span className="hidden sm:inline">{d.sara.trigger}</span>
+              <span className="sm:hidden">{d.sara.title}</span>
+            </span>
           </span>
         </span>
       </motion.button>
@@ -144,7 +149,7 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
                   <div className="font-serif italic text-xl text-espresso leading-none">
                     {d.sara.title}
                   </div>
-                  <div className="meta text-bronze mt-1.5">{d.sara.role}</div>
+                  <div className="meta text-bronze-text mt-1.5">{d.sara.role}</div>
                 </div>
                 <button
                   type="button"

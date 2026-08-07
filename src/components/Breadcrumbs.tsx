@@ -49,7 +49,7 @@ export default function Breadcrumbs({
                     {c.label}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="text-bronze">
+                  <span aria-current="page" className="text-bronze-text">
                     {c.label}
                   </span>
                 )}
