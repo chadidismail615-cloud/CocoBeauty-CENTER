@@ -24,6 +24,22 @@ Status as of 2026-08-07. Site builds clean (36 static pages), not yet deployed.
       Profile before launch — and kept roughly current afterwards. Only once verified may
       `aggregateRating` be restored in `JsonLd.tsx`.
 
+## 🟡 Decision needed — hero rose accent fails contrast
+
+The headline accent word ("L'Artisanat") renders in `#CFA9A9`, which measures
+**1.98:1** against the `#FAF7F2` canvas. WCAG AA requires **3:1** for large text.
+It is legible to most sighted users but washes out in bright light, on low-quality
+panels, and for anyone with reduced vision — and it is a meaning-carrying word in
+the `h1`, not decoration.
+
+- [ ] Decide: keep `#CFA9A9`, or switch to `ROSE.accessible` (`#A97070`, 3.75:1)?
+      Both are defined at the top of `src/components/HeroSection.tsx`; the switch is
+      one line (`const ROSE_ACCENT = ROSE.accessible`). The accessible tone keeps the
+      same rose character, just deeper.
+
+- [ ] Add `public/videos/silk-loop.mp4` — see `public/videos/README.md` for the spec.
+      Until then the hero falls back to a poster image and renders correctly.
+
 ## 🟡 Decision needed — dead code after the UI rebuild
 
 The 2026-08-07 interface rebuild superseded six components. They are still on disk
