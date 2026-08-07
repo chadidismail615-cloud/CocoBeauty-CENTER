@@ -11,11 +11,11 @@ export default function TeamSection({ locale }: { locale: Locale }) {
       <div className="max-w-[1320px] mx-auto px-6 md:px-10">
         <div className="max-w-2xl mb-14 md:mb-20">
           <div className="flex items-center gap-3 mb-5">
-            <span className="h-px w-10 bg-champagne/70" />
-            <span className="text-[11px] tracking-whisper uppercase text-champagne">{d.team.eyebrow}</span>
+            <span className="h-px w-10 bg-bronze" />
+            <span className="meta text-bronze">{d.team.eyebrow}</span>
           </div>
           <h2
-            className="font-serif italic text-alabaster leading-[0.95] tracking-editorial"
+            className="font-serif italic text-espresso leading-[0.95] tracking-editorial"
             style={{ fontSize: "clamp(2.2rem, 4.6vw, 4.2rem)" }}
           >
             {d.team.title}
@@ -37,7 +37,7 @@ export default function TeamSection({ locale }: { locale: Locale }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.9, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className={`relative rounded-3xl overflow-hidden ring-1 ring-alabaster/8 elevate group ${layouts[i]}`}
+                className={`relative rounded-3xl overflow-hidden ring-1 ring-bronze/20 elevate group ${layouts[i]}`}
               >
                 <div
                   className="absolute inset-0"
@@ -56,14 +56,14 @@ export default function TeamSection({ locale }: { locale: Locale }) {
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a1410]/85 via-[#1a1410]/25 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-br from-rose-emerald/10 via-transparent to-champagne/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                <div className="absolute inset-0 bg-gradient-to-br from-rose-emerald/10 via-transparent to-bronze/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
 
                 <div className="absolute top-5 left-5 w-12 h-12 rounded-full glass-light flex items-center justify-center text-[#8E6735] font-serif text-sm">
                   {m.initials}
                 </div>
 
                 <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                  <div className="text-[10px] tracking-whisper uppercase text-[#F1DFBE] mb-2">
+                  <div className="meta text-[#F1DFBE] mb-2">
                     {m.yearsExp}+ ans · {m.id.split("-")[0]}
                   </div>
                   <h3 className="font-serif italic text-white text-xl md:text-2xl leading-tight">

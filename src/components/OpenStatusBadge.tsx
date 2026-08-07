@@ -24,8 +24,8 @@ export default function OpenStatusBadge({ locale }: { locale: Locale }) {
   if (!mounted || !now) {
     return (
       <div className="inline-flex items-center gap-3 glass rounded-full px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-alabaster/30" />
-        <span className="text-[11px] tracking-whisper uppercase text-alabaster/60">—</span>
+        <span className="h-2.5 w-2.5 rounded-full bg-espresso/25" />
+        <span className="meta text-espresso-muted">—</span>
       </div>
     );
   }
@@ -50,7 +50,7 @@ export default function OpenStatusBadge({ locale }: { locale: Locale }) {
           }`}
         />
       </span>
-      <span className="text-[11px] tracking-whisper uppercase text-alabaster">
+      <span className="meta text-espresso">
         {isOpen ? d.contact.open : `${d.contact.closed} ${d.contact.tomorrow} ${tomorrow.open}`}
       </span>
     </div>

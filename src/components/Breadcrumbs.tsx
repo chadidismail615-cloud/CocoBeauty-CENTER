@@ -34,7 +34,7 @@ export default function Breadcrumbs({
       />
       <nav
         aria-label={locale === "ar" ? "مسار التنقل" : locale === "en" ? "Breadcrumb" : "Fil d'Ariane"}
-        className="text-[11px] tracking-whisper uppercase text-alabaster/50"
+        className="meta text-espresso-muted"
       >
         <ol className="flex flex-wrap items-center gap-2">
           {crumbs.map((c, i) => {
@@ -44,17 +44,17 @@ export default function Breadcrumbs({
                 {c.href && !isLast ? (
                   <Link
                     href={c.href}
-                    className="hover:text-champagne transition-colors duration-300 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60 focus-visible:ring-offset-2 focus-visible:ring-offset-velvet"
+                    className="hover:text-cherry transition-colors duration-300 focus-ring"
                   >
                     {c.label}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="text-champagne">
+                  <span aria-current="page" className="text-bronze">
                     {c.label}
                   </span>
                 )}
                 {!isLast && (
-                  <span aria-hidden="true" className="text-alabaster/25">
+                  <span aria-hidden="true" className="text-espresso-muted/50">
                     {locale === "ar" ? "‹" : "›"}
                   </span>
                 )}

@@ -3,82 +3,107 @@
 @tailwind utilities;
 
 :root {
-  --background: #FAF5EC;
-  --foreground: #1A1410;
-  --ink: #1A1410;
-  --ink-muted: #4A3A2E;
-  --ink-soft: #6E5A47;
+  --linen: #faf7f2;
+  --linen-deep: #f3ede2;
+  --espresso: #1a1412;
+  --espresso-soft: #4a3f3a;
+  --espresso-muted: #6e615a;
+  --cherry: #4a0e17;
+  --bronze: #c5a059;
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--background);
-}
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  background: var(--linen);
+  /* Keeps in-page anchors clear of the fixed navbar. */
+  scroll-padding-top: 7rem;
 }
 
-/* Force legible text on the cream palette regardless of `/40 /50 /60` opacities
-   used throughout the original dark-theme components. */
-.text-alabaster\/40, .text-alabaster\/45, .text-alabaster\/50,
-.text-alabaster\/55, .text-alabaster\/60, .text-alabaster\/65,
-.text-alabaster\/70 {
-  color: var(--ink-soft) !important;
+body {
+  background: var(--linen);
+  color: var(--espresso);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Legacy opacity compatibility.
+   Older components use `text-alabaster/60` etc., which were authored for a dark
+   theme. `alabaster` now maps to espresso, so low opacities read as washed-out
+   grey. These rules pin them to the intended readable tones.
+   Delete a rule once its components are migrated to text-espresso-* directly.
+--------------------------------------------------------------------------- */
+.text-alabaster\/35, .text-alabaster\/40, .text-alabaster\/45, .text-alabaster\/50,
+.text-alabaster\/55, .text-alabaster\/60, .text-alabaster\/65, .text-alabaster\/70 {
+  color: var(--espresso-muted) !important;
   opacity: 1 !important;
 }
 .text-alabaster\/75, .text-alabaster\/80, .text-alabaster\/85, .text-alabaster\/90 {
-  color: var(--ink-muted) !important;
+  color: var(--espresso-soft) !important;
   opacity: 1 !important;
 }
-
-/* Faint dark borders/rings at low opacity over cream become invisible — bump them. */
-.border-alabaster\/8, .border-alabaster\/30,
-.ring-alabaster\/8, .ring-alabaster\/30 {
-  border-color: rgba(26, 20, 16, 0.22) !important;
+.border-alabaster\/8, .border-alabaster\/30 {
+  border-color: rgba(26, 20, 18, 0.12) !important;
 }
-.ring-alabaster\/8 { --tw-ring-color: rgba(26, 20, 16, 0.18) !important; }
-
-/* Cream-on-cream panels (bg-velvet/30 etc) need a subtle warm tint to be visible. */
-.bg-velvet\/30, .bg-velvet\/40 { background-color: rgba(244, 236, 218, 0.62) !important; }
-.bg-velvet\/55, .bg-velvet\/70 { background-color: rgba(244, 236, 218, 0.85) !important; }
-.bg-velvet\/85, .bg-velvet\/95 { background-color: rgba(255, 253, 248, 0.95) !important; }
-
-/* Section panels — a soft cream wash so content always reads clearly above the ribbon */
-section { position: relative; }
-section > .max-w-\[1320px\], section > .max-w-\[1280px\] { position: relative; z-index: 2; }
+.ring-alabaster\/8 { --tw-ring-color: rgba(26, 20, 18, 0.12) !important; }
 
 @layer utilities {
   .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { scrollbar-width: none; }
-  .text-ink { color: var(--ink); }
-  .text-ink-muted { color: var(--ink-muted); }
-  .text-ink-soft { color: var(--ink-soft); }
-  .champagne-text {
-    background: linear-gradient(95deg, #8E6735 0%, #B88A4E 50%, #6C4A22 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+
+  /* Uppercase metadata treatment used across nav, badges and data bars. */
+  .meta {
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
   }
+
+  .champagne-text { color: var(--bronze); }
   .champagne-gradient {
-    background: linear-gradient(135deg, #D9B886 0%, #B88A4E 60%, #8E6735 100%);
+    background: linear-gradient(135deg, #d8be8d 0%, #c5a059 60%, #b89569 100%);
   }
+
+  /* True frosted glass: blur + 1px inner refraction highlight, not just blur. */
   .glass {
-    background: rgba(255, 253, 248, 0.62);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(184, 138, 78, 0.18);
+    background: rgba(255, 253, 250, 0.75);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(197, 160, 89, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 24px 60px -28px rgba(74, 14, 23, 0.16);
   }
   .glass-light {
-    background: rgba(255, 253, 248, 0.82);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(184, 138, 78, 0.22);
+    background: rgba(255, 253, 250, 0.82);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
   }
   .elevate {
-    box-shadow: 0 30px 70px -30px rgba(45, 28, 14, 0.22), 0 6px 24px -8px rgba(45, 28, 14, 0.10);
+    box-shadow: 0 24px 60px -28px rgba(74, 14, 23, 0.16),
+      0 4px 16px -6px rgba(74, 14, 23, 0.06);
+  }
+
+  /* Shared focus treatment — visible on both linen and cherry surfaces. */
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--cherry);
+    outline-offset: 3px;
+    border-radius: 9999px;
   }
 }

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { LOCALES, BUSINESS, type Locale } from "@/lib/business";
 import { TREATMENTS, getTreatmentBySlug } from "@/data/treatments";
 import { getDict } from "@/i18n/dictionaries";
-import Navigation from "@/components/Navigation";
+import HeaderNavbar from "@/components/HeaderNavbar";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Footer from "@/components/Footer";
 
@@ -90,7 +90,7 @@ export default function TreatmentPage({ params }: { params: Params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
-      <Navigation locale={locale} />
+      <HeaderNavbar locale={locale} />
       <main id="main-content" className="pt-32 md:pt-44 pb-24">
         <div className="max-w-[1320px] mx-auto px-6 md:px-10">
           <Breadcrumbs
@@ -105,39 +105,39 @@ export default function TreatmentPage({ params }: { params: Params }) {
           <article className="mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3 mb-5">
-                <span className="h-px w-10 bg-champagne/70" />
-                <span className="text-[11px] tracking-whisper uppercase text-champagne">
+                <span className="h-px w-10 bg-bronze" />
+                <span className="meta text-bronze">
                   {d.soins.detailEyebrow}
                 </span>
               </div>
               <h1
-                className="font-serif text-alabaster italic leading-[0.95] tracking-editorial text-balance"
+                className="font-serif text-espresso italic leading-[0.95] tracking-editorial text-balance"
                 style={{ fontSize: "clamp(2.6rem, 6vw, 4.8rem)" }}
               >
                 {name}
               </h1>
-              <p className="mt-8 text-alabaster/75 text-lg leading-relaxed max-w-[62ch]">
+              <p className="mt-8 text-espresso-soft text-lg leading-relaxed max-w-[62ch]">
                 {treatment.detail[locale]}
               </p>
 
               <section className="mt-14">
-                <h2 className="text-[11px] tracking-whisper uppercase text-champagne mb-6">
+                <h2 className="meta text-bronze mb-6">
                   {locale === "ar"
                     ? "مراحل الجلسة"
                     : locale === "en"
                     ? "How the session runs"
                     : "Le déroulé de la séance"}
                 </h2>
-                <ol className="space-y-0 border-t border-alabaster/8">
+                <ol className="space-y-0 border-t border-bronze/20">
                   {treatment.steps[locale].map((step, i) => (
                     <li
                       key={i}
-                      className="flex gap-6 py-5 border-b border-alabaster/8 items-baseline"
+                      className="flex gap-6 py-5 border-b border-bronze/20 items-baseline"
                     >
-                      <span className="text-[11px] tracking-whisper text-champagne/70 tabular-nums shrink-0">
+                      <span className="meta text-bronze tabular-nums shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-alabaster/70 leading-relaxed">
+                      <span className="text-espresso-soft leading-relaxed">
                         {step}
                       </span>
                     </li>
@@ -156,20 +156,20 @@ export default function TreatmentPage({ params }: { params: Params }) {
               >
                 <dl className="space-y-6">
                   <div className="flex items-baseline justify-between gap-6">
-                    <dt className="text-[10px] tracking-whisper uppercase text-alabaster/45">
+                    <dt className="meta text-espresso-muted">
                       {d.soins.duration}
                     </dt>
-                    <dd className="font-serif italic text-alabaster text-xl">
+                    <dd className="font-serif italic text-espresso text-xl">
                       {treatment.duration}
                     </dd>
                   </div>
-                  <div className="flex items-baseline justify-between gap-6 pt-6 border-t border-alabaster/8">
-                    <dt className="text-[10px] tracking-whisper uppercase text-alabaster/45">
+                  <div className="flex items-baseline justify-between gap-6 pt-6 border-t border-bronze/20">
+                    <dt className="meta text-espresso-muted">
                       {d.soins.from}
                     </dt>
-                    <dd className="font-serif text-champagne text-3xl tabular-nums">
+                    <dd className="font-serif text-cherry text-3xl tabular-nums">
                       {treatment.priceMad}{" "}
-                      <span className="text-xs tracking-whisper">MAD</span>
+                      <span className="meta">MAD</span>
                     </dd>
                   </div>
                 </dl>
@@ -180,13 +180,13 @@ export default function TreatmentPage({ params }: { params: Params }) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-9 block text-center bg-alabaster text-velvet px-6 py-4 rounded-full text-[12px] uppercase tracking-whisper font-medium hover:bg-champagne transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60 focus-visible:ring-offset-2"
+                  className="mt-9 block text-center bg-cherry hover:bg-cherry-hover text-linen meta px-6 py-4.5 rounded-full transition-colors duration-500 shadow-ambient focus-ring"
                 >
                   {d.soins.bookThis}
                 </a>
                 <a
                   href={`tel:${BUSINESS.phone}`}
-                  className="mt-3 block text-center text-[12px] uppercase tracking-whisper text-alabaster/60 hover:text-champagne transition-colors py-2"
+                  className="mt-3 block text-center meta text-espresso-muted hover:text-cherry transition-colors py-2"
                 >
                   {BUSINESS.phoneDisplay}
                 </a>
@@ -196,8 +196,8 @@ export default function TreatmentPage({ params }: { params: Params }) {
 
           {/* Related — keeps the silo internally linked */}
           {related.length > 0 && (
-            <section className="mt-24 md:mt-32 pt-12 border-t border-alabaster/8">
-              <h2 className="text-[11px] tracking-whisper uppercase text-champagne mb-8">
+            <section className="mt-24 md:mt-32 pt-12 border-t border-bronze/20">
+              <h2 className="meta text-bronze mb-8">
                 {d.soins.related}
               </h2>
               <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -205,17 +205,17 @@ export default function TreatmentPage({ params }: { params: Params }) {
                   <li key={r.id}>
                     <Link
                       href={`/${locale}/soins/${r.slug}`}
-                      className="group block h-full rounded-3xl p-7 glass transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60"
+                      className="group block h-full rounded-3xl p-7 glass transition-transform duration-500 hover:-translate-y-1 focus-ring"
                     >
-                      <h3 className="font-serif italic text-alabaster text-xl group-hover:text-champagne transition-colors duration-500">
+                      <h3 className="font-serif italic text-espresso text-xl group-hover:text-cherry transition-colors duration-500">
                         {r.name[locale]}
                       </h3>
-                      <p className="mt-3 text-sm text-alabaster/60 leading-relaxed">
+                      <p className="mt-3 text-sm text-espresso-muted leading-relaxed">
                         {r.blurb[locale]}
                       </p>
-                      <span className="mt-5 block font-serif text-champagne text-lg tabular-nums">
+                      <span className="mt-5 block font-serif text-cherry text-lg tabular-nums">
                         {r.priceMad}{" "}
-                        <span className="text-[10px] tracking-whisper">MAD</span>
+                        <span className="meta">MAD</span>
                       </span>
                     </Link>
                   </li>
@@ -227,7 +227,7 @@ export default function TreatmentPage({ params }: { params: Params }) {
           <div className="mt-16">
             <Link
               href={`/${locale}/soins`}
-              className="text-[11px] tracking-whisper uppercase text-alabaster/50 hover:text-champagne transition-colors"
+              className="meta text-espresso-muted hover:text-cherry transition-colors"
             >
               {locale === "ar" ? "→" : "←"} {d.soins.backToHub}
             </Link>

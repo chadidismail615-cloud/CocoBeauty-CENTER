@@ -3,7 +3,7 @@ import { LOCALES, BUSINESS } from "@/lib/business";
 import type { Locale } from "@/lib/business";
 import { getDict } from "@/i18n/dictionaries";
 import JsonLd from "@/components/JsonLd";
-import ConciergeWidget from "@/components/ConciergeWidget";
+import SaraChatWidget from "@/components/SaraChatWidget";
 import LocaleSetter from "@/components/LocaleSetter";
 
 export async function generateStaticParams() {
@@ -67,7 +67,7 @@ export default function LocaleLayout({
       <LocaleSetter locale={params.locale} dir={dict.dir} />
       <JsonLd locale={params.locale} />
       <div className="relative overflow-x-hidden w-full max-w-full">{children}</div>
-      <ConciergeWidget locale={params.locale} />
+      <SaraChatWidget locale={params.locale} />
     </>
   );
 }

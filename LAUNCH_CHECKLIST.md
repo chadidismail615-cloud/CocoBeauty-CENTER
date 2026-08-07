@@ -18,6 +18,24 @@ Status as of 2026-08-07. Site builds clean (36 static pages), not yet deployed.
       file-naming convention.
 - [ ] **Create the OG image.** `JsonLd.tsx` references `https://cocobeautybar.ma/og.jpg`
       which does not exist. Needs a real 1200×630 asset wired into `openGraph.images`.
+- [ ] **Verify the hero rating badge.** The hero displays "4.9 (150+ avis Google)" from
+      `BUSINESS.rating` in `src/lib/business.ts`. These figures were supplied for the
+      design and confirmed as real, but must be checked against the live Google Business
+      Profile before launch — and kept roughly current afterwards. Only once verified may
+      `aggregateRating` be restored in `JsonLd.tsx`.
+
+## 🟡 Decision needed — dead code after the UI rebuild
+
+The 2026-08-07 interface rebuild superseded six components. They are still on disk
+but imported by nothing:
+
+`Hero3D.tsx`, `RibbonScene.tsx`, `BackgroundCanvas.tsx`, `TreatmentTimeline.tsx`,
+`Navigation.tsx`, `ConciergeWidget.tsx`
+
+- [ ] Decide: delete them, or keep the R3F hero as an option?
+      Deleting all six also frees `three`, `@react-three/fiber`, `@react-three/drei`
+      and `@types/three` from package.json — a large dependency reduction.
+      Everything is recoverable from git (`git show c28d94d:src/components/Hero3D.tsx`).
 
 ## 🟠 High value, not blocking
 

@@ -25,16 +25,16 @@ export default function BeforeAfterReveal({ locale }: { locale: Locale }) {
       <div className="max-w-[1320px] mx-auto px-6 md:px-10">
         <div className="max-w-2xl mb-14 md:mb-20">
           <div className="flex items-center gap-3 mb-5">
-            <span className="h-px w-10 bg-champagne/70" />
-            <span className="text-[11px] tracking-whisper uppercase text-champagne">{d.reveal.eyebrow}</span>
+            <span className="h-px w-10 bg-bronze" />
+            <span className="meta text-bronze">{d.reveal.eyebrow}</span>
           </div>
           <h2
-            className="font-serif italic text-alabaster leading-[0.95] tracking-editorial"
+            className="font-serif italic text-espresso leading-[0.95] tracking-editorial"
             style={{ fontSize: "clamp(2.2rem, 4.6vw, 4.2rem)" }}
           >
             {d.reveal.title}
           </h2>
-          <p className="mt-5 text-alabaster/60 text-base md:text-lg max-w-md">{d.reveal.sub}</p>
+          <p className="mt-5 text-espresso-muted text-base md:text-lg max-w-md">{d.reveal.sub}</p>
         </div>
 
         <div
@@ -43,7 +43,7 @@ export default function BeforeAfterReveal({ locale }: { locale: Locale }) {
           onPointerMove={(e) => dragging && move(e.clientX)}
           onPointerUp={() => setDragging(false)}
           onPointerLeave={() => setDragging(false)}
-          className="relative w-full aspect-[16/10] md:aspect-[21/9] rounded-3xl overflow-hidden cursor-ew-resize ring-1 ring-champagne/20 select-none"
+          className="relative w-full aspect-[16/10] md:aspect-[21/9] rounded-3xl overflow-hidden cursor-ew-resize ring-1 ring-cherry/20 select-none"
         >
           <Image
             src="https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?auto=format&fit=crop&w=1600&q=80"
@@ -62,13 +62,13 @@ export default function BeforeAfterReveal({ locale }: { locale: Locale }) {
               className="object-cover"
             />
           </motion.div>
-          <motion.div style={{ left }} className="absolute top-0 bottom-0 -translate-x-1/2 w-px bg-champagne pointer-events-none">
+          <motion.div style={{ left }} className="absolute top-0 bottom-0 -translate-x-1/2 w-px bg-bronze pointer-events-none">
             <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-14 h-14 rounded-full glass-light flex items-center justify-center text-velvet">
               <span className="text-xs tracking-whisper">←→</span>
             </div>
           </motion.div>
-          <div className="absolute top-4 left-4 text-[10px] tracking-whisper uppercase text-white/85 bg-black/35 backdrop-blur px-3 py-1.5 rounded-full">Before</div>
-          <div className="absolute top-4 right-4 text-[10px] tracking-whisper uppercase text-[#F1DFBE] bg-black/35 backdrop-blur px-3 py-1.5 rounded-full">After</div>
+          <div className="absolute top-4 left-4 meta text-white/85 bg-black/35 backdrop-blur px-3 py-1.5 rounded-full">Before</div>
+          <div className="absolute top-4 right-4 meta text-[#F1DFBE] bg-black/35 backdrop-blur px-3 py-1.5 rounded-full">After</div>
         </div>
       </div>
     </section>

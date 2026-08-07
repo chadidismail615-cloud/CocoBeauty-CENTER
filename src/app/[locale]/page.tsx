@@ -1,7 +1,7 @@
 import { LOCALES, type Locale } from "@/lib/business";
-import Navigation from "@/components/Navigation";
-import Hero3D from "@/components/Hero3D";
-import TreatmentTimeline from "@/components/TreatmentTimeline";
+import HeaderNavbar from "@/components/HeaderNavbar";
+import HeroSection from "@/components/HeroSection";
+import ServiceList from "@/components/ServiceList";
 import BeforeAfterReveal from "@/components/BeforeAfterReveal";
 import TeamSection from "@/components/TeamSection";
 import ReviewsMarquee from "@/components/ReviewsMarquee";
@@ -17,10 +17,10 @@ export default function LocaleHome({ params }: { params: { locale: Locale } }) {
   if (!LOCALES.includes(params.locale)) notFound();
   return (
     <>
-      <Navigation locale={params.locale} />
+      <HeaderNavbar locale={params.locale} />
       <main id="main-content">
-        <Hero3D locale={params.locale} />
-        <TreatmentTimeline locale={params.locale} />
+        <HeroSection locale={params.locale} />
+        <ServiceList locale={params.locale} />
         <BeforeAfterReveal locale={params.locale} />
         <TeamSection locale={params.locale} />
         <ReviewsMarquee locale={params.locale} />

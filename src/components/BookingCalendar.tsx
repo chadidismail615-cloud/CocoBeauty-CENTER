@@ -57,8 +57,8 @@ export default function BookingCalendar({ locale }: { locale: Locale }) {
   return (
     <div className="rounded-3xl glass p-6 md:p-8">
       <div className="flex items-center justify-between mb-5">
-        <h3 className="font-serif italic text-alabaster text-2xl">Réserver</h3>
-        <span className="text-[10px] tracking-whisper uppercase text-champagne">
+        <h3 className="font-serif italic text-espresso text-2xl">Réserver</h3>
+        <span className="meta text-bronze">
           {BUSINESS.priceRange}
         </span>
       </div>
@@ -72,11 +72,11 @@ export default function BookingCalendar({ locale }: { locale: Locale }) {
             exit={{ opacity: 0 }}
             className="text-center py-10"
           >
-            <div className="font-serif italic champagne-text text-3xl mb-3">Merci ✦</div>
-            <p className="text-alabaster/70 text-sm">
+            <div className="font-serif italic text-cherry text-3xl mb-3">Merci ✦</div>
+            <p className="text-espresso-soft text-sm">
               {days[dateIdx].toLocaleDateString(locale === "ar" ? "ar-MA" : "fr-MA")} · {slot}
             </p>
-            <p className="mt-3 text-alabaster/50 text-xs tracking-whisper uppercase">
+            <p className="mt-3 text-espresso-muted text-xs tracking-whisper uppercase">
               Le concierge vous appellera pour finaliser
             </p>
           </motion.div>
@@ -88,7 +88,7 @@ export default function BookingCalendar({ locale }: { locale: Locale }) {
                   key={i}
                   onClick={() => setDateIdx(i)}
                   className={`shrink-0 rounded-2xl px-4 py-3 text-xs tracking-whisper uppercase transition-colors ${
-                    dateIdx === i ? "bg-champagne text-velvet" : "bg-alabaster/5 text-alabaster/70 hover:bg-alabaster/10"
+                    dateIdx === i ? "bg-cherry text-linen" : "bg-espresso/5 text-espresso-soft hover:bg-espresso/10"
                   }`}
                 >
                   {fmt(d)}
@@ -102,8 +102,8 @@ export default function BookingCalendar({ locale }: { locale: Locale }) {
                   onClick={() => setSlot(s)}
                   className={`rounded-xl py-3 text-sm font-medium transition-colors ${
                     slot === s
-                      ? "bg-alabaster text-velvet"
-                      : "bg-alabaster/5 text-alabaster/70 hover:bg-alabaster/10"
+                      ? "bg-cherry text-linen"
+                      : "bg-espresso/5 text-espresso-soft hover:bg-espresso/10"
                   }`}
                 >
                   {s}
@@ -113,7 +113,7 @@ export default function BookingCalendar({ locale }: { locale: Locale }) {
             <button
               onClick={submit}
               disabled={!slot || loading}
-              className="mt-6 w-full rounded-full bg-alabaster disabled:opacity-40 disabled:cursor-not-allowed text-velvet py-4 text-xs uppercase tracking-whisper hover:bg-champagne transition-colors duration-500"
+              className="mt-6 w-full rounded-full bg-cherry disabled:opacity-40 disabled:cursor-not-allowed text-linen py-4 meta hover:bg-cherry-hover transition-colors duration-500"
             >
               {loading ? "..." : "Confirmer le créneau"}
             </button>
