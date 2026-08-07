@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "business": "Coco Beauty Bar Casablanca",
+  "principles": [
+    "Reply within 24 hours, ideally within 4 working hours.",
+    "Always thank the guest by first name.",
+    "Never argue publicly — invite negative feedback to a private channel (WhatsApp / phone).",
+    "Match the language of the original review (FR / AR / EN).",
+    "Sign-off as 'Coco Beauty Bar — La Direction'."
+  ],
+  "positive_5_star": {
+    "fr": [
+      "Merci infiniment {name} ✦ Vos mots nous touchent profondément. Nous avons hâte de vous accueillir à nouveau pour un prochain rituel.",
+      "{name}, quelle joie de lire ces lignes. Toute l'équipe vous embrasse — à très bientôt chez Coco.",
+      "Mille mercis {name}. C'est un privilège de prendre soin de vous. À très vite face à la Clinique Badr."
+    ],
+    "en": [
+      "Thank you so much {name} ✦ Your words mean the world to our team. We can't wait to welcome you back for your next ritual.",
+      "{name}, reading this made our day. The whole Coco team sends its warmest regards — see you very soon."
+    ],
+    "ar": [
+      "شكرًا جزيلًا {name} ✦ كلماتك تعني لنا الكثير. ننتظر زيارتك القادمة بحب.",
+      "{name}، سعدنا كثيرًا بقراءة تعليقك. فريق كوكو يحييك ونراك قريبًا."
+    ]
+  },
+  "neutral_3_4_star": {
+    "fr": [
+      "Merci {name} pour votre retour honnête. Nous aimerions comprendre ce qui aurait pu être mieux. Pouvez-vous nous écrire en privé au +212 522-208951 ? La Direction Coco vous répondra personnellement."
+    ],
+    "en": [
+      "Thank you {name} for your honest feedback. We'd love to understand what could have been better. Please reach us privately at +212 522-208951 — the Coco Direction will reply personally."
+    ],
+    "ar": [
+      "شكرًا {name} على ملاحظاتك الصادقة. نود فهم ما يمكن تحسينه. يمكنك التواصل معنا على +212 522-208951 وستردّ عليك إدارة كوكو شخصيًا."
+    ]
+  },
+  "negative_1_2_star": {
+    "fr": [
+      "{name}, nous sommes sincèrement désolés que votre expérience ne reflète pas notre standard. Pourriez-vous nous appeler au +212 522-208951 ? La Direction souhaite vous écouter personnellement et faire le nécessaire."
+    ],
+    "en": [
+      "{name}, we are sincerely sorry your experience did not reflect our standard. Please call us at +212 522-208951 — our Direction wants to listen and make this right personally."
+    ],
+    "ar": [
+      "{name}، نأسف بصدق أن تجربتك لم تكن بمستوى توقعاتنا. نرجو الاتصال بنا على +212 522-208951 — إدارتنا تود الاستماع إليك شخصيًا واتخاذ الإجراء اللازم."
+    ]
+  },
+  "vip_inquiry": {
+    "fr": [
+      "Bonjour {name} ✦ Notre concierge dédié vous contactera dans l'heure pour orchestrer votre rituel. Nous bloquons votre créneau dès maintenant."
+    ],
+    "en": [
+      "Hello {name} ✦ Our dedicated concierge will reach out within the hour to curate your ritual. We are reserving your slot as we speak."
+    ],
+    "ar": [
+      "مرحبًا {name} ✦ سيتواصل معك كونسيرجنا الخاص خلال ساعة لتنسيق طقسك. نحجز موعدك الآن."
+    ]
+  },
+  "operational_update": {
+    "fr": [
+      "Information importante : Coco Beauty Bar adapte ses horaires {dates}. Pour réorganiser votre rendez-vous, notre concierge reste joignable sur WhatsApp au +212 522-208951."
+    ],
+    "en": [
+      "Important update: Coco Beauty Bar is adjusting its hours {dates}. Our concierge remains reachable on WhatsApp at +212 522-208951 to reschedule."
+    ],
+    "ar": [
+      "تنبيه مهم: يقوم كوكو بيوتي بار بتعديل ساعات العمل {dates}. كونسيرجنا متاح على واتساب +212 522-208951 لإعادة جدولة موعدك."
+    ]
+  },
+  "no_show_followup": {
+    "fr": [
+      "Bonjour {name}, nous étions tristes de ne pas vous voir hier. Tout va bien ? Souhaitez-vous reprogrammer votre rituel ? Nous sommes là pour vous."
+    ],
+    "en": [
+      "Hi {name}, we were sad to miss you yesterday. Is everything ok? Would you like to reschedule your ritual? We are here for you."
+    ],
+    "ar": [
+      "مرحبًا {name}، افتقدناك أمس. هل كل شيء بخير؟ هل تودين إعادة جدولة جلستك؟ نحن هنا من أجلك."
+    ]
+  }
+}
