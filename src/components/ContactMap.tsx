@@ -3,7 +3,7 @@ import { BUSINESS } from "@/lib/business";
 import OpenStatusBadge from "./OpenStatusBadge";
 import { getDict } from "@/i18n/dictionaries";
 import type { Locale } from "@/lib/business";
-import BookingCalendar from "./BookingCalendar";
+import ContactForm from "./ContactForm";
 
 export default function ContactMap({ locale }: { locale: Locale }) {
   const d = getDict(locale);
@@ -84,7 +84,30 @@ export default function ContactMap({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="mt-8"><BookingCalendar locale={locale} /></div>
+        </div>
+      </div>
+
+      {/* Contact form */}
+      <div id="ecrire" className="max-w-[1320px] mx-auto px-6 md:px-10 mt-20 md:mt-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3 mb-5">
+              <span aria-hidden="true" className="h-px w-10 bg-bronze" />
+              <span className="meta text-bronze-text">{d.form.eyebrow}</span>
+            </div>
+            <h2
+              className="font-serif italic text-espresso leading-[0.95] tracking-editorial text-balance"
+              style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)" }}
+            >
+              {d.form.title}
+            </h2>
+            <p className="mt-6 text-espresso-muted text-sm md:text-base leading-relaxed max-w-md text-pretty">
+              {d.form.lede}
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <ContactForm locale={locale} />
+          </div>
         </div>
       </div>
     </section>

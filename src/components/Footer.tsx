@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BUSINESS, type Locale } from "@/lib/business";
 import { getDict } from "@/i18n/dictionaries";
 
@@ -39,7 +40,12 @@ export default function Footer({ locale }: { locale: Locale }) {
       <div className="border-t border-bronze/20">
         <div className="max-w-[1320px] mx-auto px-6 md:px-10 py-6 flex flex-wrap items-center justify-between meta text-espresso-muted">
           <span>© {new Date().getFullYear()} Coco Beauty Bar · {d.footer.rights}</span>
-          <span>{d.footer.privacy}</span>
+          <Link
+            href={`/${locale}/confidentialite`}
+            className="transition-colors duration-300 hover:text-cherry focus-ring"
+          >
+            {d.footer.privacy}
+          </Link>
         </div>
       </div>
     </footer>

@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coco Beauty Bar
 
-## Getting Started
+Marketing site for Coco Beauty Bar — a premium beauty salon in Gauthier/Maârif,
+Casablanca. Trilingual (FR / EN / AR, with RTL), statically generated.
 
-First, run the development server:
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 14.2 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 3.4 |
+| Motion | Framer Motion 12 |
+| Icons | lucide-react |
+| AI | Anthropic SDK (Sara advisor) |
+| Mail | Resend (contact form) |
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # all keys optional — see below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 — `/` redirects to `/fr`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> **Do not run `npm run build` while `npm run dev` is running.** The build
+> overwrites `.next` and corrupts the dev server's chunk cache, which makes every
+> route return 500. If it happens: stop the server, `rm -rf .next`, restart.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+Every key is optional. Without them the site still builds and runs — the affected
+feature degrades visibly rather than failing silently.
 
-To learn more about Next.js, take a look at the following resources:
+| Key | Unset behaviour |
+|---|---|
+| `ANTHROPIC_API_KEY` | Sara replies with a fallback pointing to WhatsApp/phone |
+| `RESEND_API_KEY` + `CONTACT_FROM_EMAIL` | Contact form returns 503 and directs to WhatsApp. It never shows a fake success. |
+| `CONTACT_TO_EMAIL` | Falls back to `BUSINESS.email` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+/                          → 308 redirect to /{locale} (middleware)
+/{locale}                  Home
+/{locale}/soins            Treatments hub
+/{locale}/soins/{slug}     One page per treatment (7)
+/{locale}/confidentialite  Privacy notice (noindex)
+/api/sara                  Sara chat
+/api/contact               Contact form
+```
 
-## Deploy on Vercel
+`locale` ∈ `fr` | `en` | `ar`. 38 pages generated at build.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Content lives in data, not components
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Edit these rather than hunting through JSX:
+
+| File | Contents |
+|---|---|
+| `src/lib/business.ts` | NAP, hours, socials, rating, price range |
+| `src/data/treatments.ts` | The 7 treatments — names, prices, durations, long copy, session steps |
+| `src/data/team.ts` | Practitioners |
+| `src/data/reviewsData.ts` | Testimonials ⚠️ currently placeholders — see checklist |
+| `src/i18n/dictionaries.ts` | All UI strings, per locale |
+
+Adding a treatment to `treatments.ts` automatically creates its page, its sitemap
+entry, its `Service` schema, and its slots in the hero rail and contact form.
+
+## Architecture notes
+
+- **`<html>` lives in `src/app/[locale]/layout.tsx`, not `src/app/layout.tsx`.**
+  That is deliberate: `lang` and `dir` must be correct in server-rendered markup,
+  which is impossible from a layout above the locale segment.
+- **`SilkBackdrop.tsx` is pure CSS.** A video convincing enough to read as silk
+  costs 1–3 MB on the LCP path; this is ~0 bytes and cannot 404.
+- **Gold is split by purpose.** `bronze` is decorative only (hairlines, stars).
+  Anything rendering as text uses `bronze-text` (#8A7043, 4.39:1) — the brighter
+  #C5A059 failed WCAG AA on small uppercase labels.
+- **Form validation is shared.** `src/lib/contactSchema.ts` runs on both client
+  and server; the client copy is a courtesy, the server is the gate.
+
+## Before deploying
+
+See [`LAUNCH_CHECKLIST.md`](./LAUNCH_CHECKLIST.md). Two content blockers remain:
+placeholder testimonials, and remaining stock photography.
