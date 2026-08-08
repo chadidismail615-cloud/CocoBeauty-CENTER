@@ -87,13 +87,12 @@ export async function generateMetadata({
       type: "website",
       locale: params.locale,
       siteName: BUSINESS.name,
-      
+      // Images are injected automatically from [locale]/opengraph-image.tsx.
     },
     twitter: {
       card: "summary_large_image",
       title: s.title,
       description: s.description,
-      
     },
     robots: { index: true, follow: true },
   };
