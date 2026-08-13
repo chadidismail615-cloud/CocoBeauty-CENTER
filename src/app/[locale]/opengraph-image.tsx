@@ -13,8 +13,6 @@ import { LOCALES, BUSINESS, type Locale } from "@/lib/business";
 /* The node build of @vercel/og crashes at prerender on Windows (it calls
    fileURLToPath on a Windows path). The edge build is wasm-based and portable,
    so the image generates identically on Windows and on Vercel's Linux builders. */
-export const runtime = "edge";
-
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = `${BUSINESS.name} — ${BUSINESS.address.district}, ${BUSINESS.address.city}`;
@@ -32,11 +30,15 @@ const BLUSH = "#B08585";
 const COPY = {
   fr: { line1: "Rituels. Précision.", line2: "L'Artisanat.", strap: "Manucure russe · Lash lift · Soin visage" },
   en: { line1: "Ritual. Precision.", line2: "Craft.", strap: "Russian manicure · Lash lift · Facial" },
-  ar: { line1: "طقوس. دقة.", line2: "حرفية.", strap: "مانيكير روسي · رفع الرموش · عناية بالوجه" },
+  // Satori's bundled font cannot shape Arabic reliably. The Arabic page uses a
+  // Latin brand-safe fallback so social crawlers always receive a valid image.
+  ar: { line1: "Beauty rituals.", line2: "Casablanca.", strap: "Russian manicure · Lash lift · Facial" },
 } as const;
 
-export default async function Image({ params }: { params: { locale: Locale } }) {
-  const c = COPY[params.locale] ?? COPY.fr;
+export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  const locale: Locale = LOCALES.includes(rawLocale as Locale) ? (rawLocale as Locale) : "fr";
+  const c = COPY[locale] ?? COPY.fr;
 
   return new ImageResponse(
     (

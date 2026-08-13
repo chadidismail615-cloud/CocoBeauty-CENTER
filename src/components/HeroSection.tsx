@@ -18,7 +18,6 @@ import { TREATMENTS } from "@/data/treatments";
 import { getDict } from "@/i18n/dictionaries";
 import { openSara } from "@/lib/saraBus";
 import { useOpenStatus } from "@/lib/useOpenStatus";
-import SilkBackdrop from "./SilkBackdrop";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -58,11 +57,9 @@ export default function HeroSection({ locale }: { locale: Locale }) {
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const soft = { stiffness: 60, damping: 22, mass: 0.6 };
-  // Tags ride hardest, backdrop drifts at roughly a third — that gap is the depth.
+  // Floating tags keep a restrained pointer drift for a subtle sense of depth.
   const tagsX = useSpring(useTransform(pointerX, [-1, 1], [-16, 16]), soft);
   const tagsY = useSpring(useTransform(pointerY, [-1, 1], [-12, 12]), soft);
-  const backdropX = useSpring(useTransform(pointerX, [-1, 1], [6, -6]), soft);
-  const backdropY = useSpring(useTransform(pointerY, [-1, 1], [5, -5]), soft);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (reduceMotion) return;
@@ -82,15 +79,31 @@ export default function HeroSection({ locale }: { locale: Locale }) {
       onPointerLeave={resetPointer}
       className="relative isolate overflow-hidden"
     >
-      {/* ---------- Silk backdrop ---------- */}
-      <motion.div
+      {/* Decorative background: the poster is always present, while the video
+          is skipped for visitors who prefer reduced motion. */}
+      <div
         aria-hidden="true"
-        style={{ x: reduceMotion ? 0 : backdropX, y: reduceMotion ? 0 : backdropY }}
-        className="absolute -inset-10 -z-10"
+        className="absolute inset-0 -z-30 bg-cover bg-center"
+        style={{ backgroundImage: "url('/videos/nail-hero-poster.jpg')" }}
+      />
+      <video
+        aria-hidden="true"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/videos/nail-hero-poster.jpg"
+        className="hero-video-media pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden"
       >
-        <SilkBackdrop />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-linen to-transparent" />
-      </motion.div>
+        <source src="/videos/nail-hero.webm" type="video/webm" />
+        <source src="/videos/nail-hero.mp4" type="video/mp4" />
+      </video>
+      <div aria-hidden="true" className="hero-video-overlay pointer-events-none absolute inset-0 -z-10" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 bg-gradient-to-b from-transparent via-linen/65 to-linen"
+      />
 
       {/* ---------- Drift word ---------- */}
       <motion.span
@@ -110,13 +123,14 @@ export default function HeroSection({ locale }: { locale: Locale }) {
         </span>
       </motion.span>
 
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 pt-28 md:pt-32 lg:grid-cols-[300px_1fr]">
+      <div className="relative mx-auto grid min-h-[85svh] max-w-[1440px] grid-cols-1 pt-28 md:pt-32">
         {/* ================= LEFT RAIL ================= */}
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="relative flex flex-col gap-10 px-6 py-10 md:px-10 lg:border-e lg:border-bronze/20 lg:py-14"
+          className="hidden"
+          aria-hidden="true"
         >
           <motion.div variants={rise}>
             <div className="mb-5 flex items-center gap-3">
@@ -159,7 +173,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
         </motion.div>
 
         {/* ================= RIGHT COLUMN ================= */}
-        <div className="relative min-h-[600px] md:min-h-[680px]">
+        <div className="relative min-h-[calc(85svh-7rem)] md:min-h-[calc(85svh-8rem)]">
           {/* Floating tags */}
           <motion.div
             style={{ x: reduceMotion ? 0 : tagsX, y: reduceMotion ? 0 : tagsY }}
@@ -193,7 +207,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
             variants={container}
             initial="hidden"
             animate="show"
-            className="relative z-20 flex h-full max-w-[620px] flex-col justify-end px-6 py-12 md:px-12 md:py-16"
+            className="relative z-20 flex min-h-[calc(85svh-7rem)] w-full max-w-[700px] flex-col justify-center px-6 py-10 sm:px-10 md:min-h-[calc(85svh-8rem)] md:justify-end md:px-14 md:py-16 lg:px-20"
           >
             <motion.div variants={rise}>
               <div className="mb-5 flex items-center gap-3">
@@ -202,8 +216,8 @@ export default function HeroSection({ locale }: { locale: Locale }) {
               </div>
 
               <h1
-                className="font-serif leading-[0.95] tracking-editorial text-espresso text-balance"
-                style={{ fontSize: "clamp(2.75rem, 6vw, 4.9rem)" }}
+                className="max-w-[11ch] font-serif leading-[0.95] tracking-editorial text-espresso text-balance"
+                style={{ fontSize: "clamp(2.6rem, 5.7vw, 5.15rem)" }}
               >
                 <span className="italic">{d.hero.titlePre}</span>{" "}
                 <span className="italic">{d.hero.titleHighlight}</span>{" "}
@@ -217,7 +231,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
               </p>
             </motion.div>
 
-            <motion.div variants={rise} className="mt-9 flex flex-col gap-2.5 max-w-[440px]">
+            <motion.div variants={rise} className="mt-8 flex max-w-[460px] flex-col gap-2.5 md:mt-9">
               {/* Primary CTA — breathing gold glow */}
               <motion.a
                 href={BUSINESS.socials.whatsapp}
@@ -264,7 +278,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
               </motion.a>
 
               {/* Ghost duo */}
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
                 <Link
                   href={`/${locale}/soins`}
                   className="flex items-center gap-2.5 rounded-2xl border border-bronze/30 bg-linen-card/50 px-4 py-3.5 transition-colors duration-300 hover:border-bronze/60 hover:bg-linen-card focus-ring"
@@ -307,7 +321,9 @@ export default function HeroSection({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <StatsStrip locale={locale} />
+      <div className="relative z-10 bg-linen/85 backdrop-blur-sm">
+        <StatsStrip locale={locale} />
+      </div>
     </section>
   );
 }
@@ -460,10 +476,7 @@ function Counter({
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    if (reduce) {
-      setVal(target);
-      return;
-    }
+    if (reduce) return;
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
@@ -477,7 +490,9 @@ function Counter({
 
   return (
     <span>
-      {decimal ? val.toFixed(1).replace(".", ",") : Math.floor(val)}
+      {decimal
+        ? (reduce ? target : val).toFixed(1).replace(".", ",")
+        : Math.floor(reduce ? target : val)}
       {suffix}
     </span>
   );

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { BUSINESS, LOCALES, type Locale } from "@/lib/business";
@@ -11,6 +12,7 @@ type NavItem = { label: string; href: string };
 
 export default function HeaderNavbar({ locale }: { locale: Locale }) {
   const d = getDict(locale);
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,6 +34,28 @@ export default function HeaderNavbar({ locale }: { locale: Locale }) {
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
+  const localeHref = (nextLocale: Locale) => {
+    const parts = pathname.split("/");
+    if (LOCALES.includes(parts[1] as Locale)) parts[1] = nextLocale;
+    else parts.splice(1, 0, nextLocale);
+    return parts.join("/") || `/${nextLocale}`;
+  };
+
+  const menuLabels = {
+    fr: { open: "Ouvrir le menu", close: "Fermer le menu", nav: "Navigation principale" },
+    en: { open: "Open menu", close: "Close menu", nav: "Main navigation" },
+    ar: { open: "فتح القائمة", close: "إغلاق القائمة", nav: "التنقل الرئيسي" },
+  }[locale];
+
   const items: NavItem[] = [
     { label: d.nav.treatments, href: `/${locale}/soins` },
     { label: d.nav.team, href: `/${locale}#team` },
@@ -44,10 +68,10 @@ export default function HeaderNavbar({ locale }: { locale: Locale }) {
       initial={{ y: -32, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ type: "spring", stiffness: 90, damping: 20 }}
-      className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-50 w-[min(94vw,1240px)]"
+      className="fixed top-4 md:top-6 inset-x-0 mx-auto z-50 w-[min(94vw,1240px)]"
     >
       <nav
-        aria-label={locale === "ar" ? "التنقل الرئيسي" : "Navigation principale"}
+        aria-label={menuLabels.nav}
         className={`flex items-center justify-between gap-6 rounded-full px-5 md:px-8 py-3 md:py-4 transition-shadow duration-700 glass-light ${
           scrolled ? "shadow-ambient" : "shadow-none"
         }`}
@@ -110,7 +134,7 @@ export default function HeaderNavbar({ locale }: { locale: Locale }) {
             {LOCALES.map((l) => (
               <Link
                 key={l}
-                href={`/${l}`}
+                href={localeHref(l)}
                 aria-current={l === locale ? "true" : undefined}
                 className={`meta px-2 py-1.5 rounded-full transition-colors duration-300 focus-ring ${
                   l === locale
@@ -141,7 +165,8 @@ export default function HeaderNavbar({ locale }: { locale: Locale }) {
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? menuLabels.close : menuLabels.open}
             className="lg:hidden p-2 text-espresso focus-ring rounded-full"
           >
             {menuOpen ? (
@@ -157,6 +182,7 @@ export default function HeaderNavbar({ locale }: { locale: Locale }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -188,7 +214,7 @@ export default function HeaderNavbar({ locale }: { locale: Locale }) {
               {LOCALES.map((l) => (
                 <Link
                   key={l}
-                  href={`/${l}`}
+                  href={localeHref(l)}
                   onClick={() => setMenuOpen(false)}
                   className={`meta px-3 py-2 rounded-full ${
                     l === locale ? "text-cherry bg-cherry/8" : "text-espresso-muted"

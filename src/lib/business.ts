@@ -43,16 +43,8 @@ export const BUSINESS = {
   priceRange: "MAD 150 – MAD 1,800",
   currency: "MAD",
   founded: 2018,
-  /**
-   * Google Business Profile rating shown in the hero badge.
-   *
-   * ⚠️ CONFIRM BEFORE LAUNCH. These are the figures supplied for the design; they
-   * must be verified against the live GBP. Only once verified may `aggregateRating`
-   * be restored in src/components/JsonLd.tsx — emitting unverified rating schema
-   * risks a Google manual action. Displaying it visually is lower risk than the
-   * schema, but it must still be true.
-   */
-  rating: { value: "4.9", count: 150 },
+  /** Google Business Profile, manually verified on 2026-08-09. */
+  rating: { value: "4.7", count: 354 },
 };
 
 export type Locale = "fr" | "en" | "ar";

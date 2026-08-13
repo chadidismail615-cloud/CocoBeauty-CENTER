@@ -13,22 +13,25 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const paramsValue = await params;
   const title =
-    params.locale === "ar"
+    paramsValue.locale === "ar"
       ? "سياسة الخصوصية"
-      : params.locale === "en"
+      : paramsValue.locale === "en"
       ? "Privacy Policy"
       : "Politique de confidentialité";
   return {
     title,
     description:
-      params.locale === "en"
+      paramsValue.locale === "ar"
+        ? `كيف يتعامل ${BUSINESS.name} مع البيانات الشخصية المرسلة عبر هذا الموقع.`
+        : paramsValue.locale === "en"
         ? `How ${BUSINESS.name} handles the personal data you send through this site.`
         : `Comment ${BUSINESS.name} traite les données personnelles transmises via ce site.`,
     alternates: {
-      canonical: `/${params.locale}/confidentialite`,
+      canonical: `/${paramsValue.locale}/confidentialite`,
       languages: {
         fr: "/fr/confidentialite",
         en: "/en/confidentialite",
@@ -49,9 +52,10 @@ export async function generateMetadata({
  * Morocco's Law 09-08 requires CNDP declaration for personal-data processing —
  * confirm the salon's registration before launch. See LAUNCH_CHECKLIST.md.
  */
-export default function PrivacyPage({ params }: { params: { locale: Locale } }) {
-  if (!LOCALES.includes(params.locale)) notFound();
-  const { locale } = params;
+export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  if (!LOCALES.includes(rawLocale as Locale)) notFound();
+  const locale = rawLocale as Locale;
   const d = getDict(locale);
   const isEn = locale === "en";
   const isAr = locale === "ar";
@@ -63,23 +67,29 @@ export default function PrivacyPage({ params }: { params: { locale: Locale } }) 
       ? [
           ["ما الذي نجمعه", "عند إرسال نموذج الاتصال نتلقى الاسم ورقم الهاتف والبريد الإلكتروني (اختياري) والعلاج المطلوب ونص رسالتك. لا نستخدم أي متتبعات إعلانية ولا نضع ملفات تعريف ارتباط تحليلية."],
           ["لماذا نستخدمه", "للرد على طلبك وتنظيم موعدك فقط. لا نبيع بياناتك ولا نشاركها مع أطراف إعلانية."],
-          ["مساعدة سارة", "المحادثات تُرسل إلى مزوّد نماذج لغوية لتوليد الرد. لا ترسلي معلومات طبية أو مالية حساسة عبر المحادثة."],
-          ["خريطة جوجل", "الخريطة المدمجة تُحمّل من خوادم جوجل، وقد تسجّل جوجل عنوان IP الخاص بك وفقًا لسياستها."],
+          ["مقدمو الخدمة", "يُستخدم Resend لإرسال نموذج الاتصال وAnthropic لتوليد ردود سارة. لا نبيع البيانات ولا نستخدمها للإعلانات."],
+          ["مدة الاحتفاظ", "تُحفظ الرسائل فقط للمدة اللازمة للرد ومتابعة الموعد، ثم تُحذف وفق إجراءات الصالون الداخلية."],
+          ["مساعدة سارة", "تُرسل المحادثات إلى Anthropic لتوليد الرد. لا ترسلي معلومات طبية أو مالية حساسة عبر المحادثة."],
+          ["خريطة جوجل", "لا تُحمّل الخريطة من خوادم Google إلا بعد اختيارك عرضها. وقد تسجّل Google عنوان IP وفق سياستها."],
           ["حقوقك", `يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر ${BUSINESS.email} أو الهاتف ${BUSINESS.phoneDisplay}.`],
         ]
       : isEn
       ? [
           ["What we collect", "When you send the contact form we receive your name, phone number, email (optional), the treatment you selected and your message. We use no advertising trackers and set no analytics cookies."],
           ["Why we use it", "Only to answer your enquiry and arrange your appointment. We do not sell your data or share it with advertisers."],
-          ["The Sara assistant", "Conversations are sent to a language-model provider to generate a reply. Please do not send sensitive medical or financial details through the chat."],
-          ["Google Maps", "The embedded map loads from Google's servers, and Google may record your IP address under its own policy."],
+          ["Service providers", "Resend delivers contact-form emails and Anthropic generates Sara's replies. We do not sell this data or use it for advertising."],
+          ["Retention", "Messages are kept only as long as needed to answer and follow up on the appointment, then deleted under the salon's internal procedure."],
+          ["The Sara assistant", "Conversations are sent to Anthropic to generate a reply. Please do not send sensitive medical or financial details through the chat."],
+          ["Google Maps", "Google Maps loads only after you choose to view it. Google may then record your IP address under its own policy."],
           ["Your rights", `You can ask to see, correct or delete your data at ${BUSINESS.email} or by phone on ${BUSINESS.phoneDisplay}.`],
         ]
       : [
           ["Ce que nous collectons", "Lorsque vous envoyez le formulaire de contact, nous recevons votre nom, votre téléphone, votre e-mail (facultatif), le soin sélectionné et votre message. Nous n'utilisons aucun traceur publicitaire et ne déposons aucun cookie analytique."],
           ["Pourquoi nous l'utilisons", "Uniquement pour répondre à votre demande et organiser votre rendez-vous. Nous ne vendons pas vos données et ne les partageons pas avec des annonceurs."],
-          ["L'assistante Sara", "Les conversations sont transmises à un fournisseur de modèle de langage pour générer la réponse. N'envoyez pas d'informations médicales ou financières sensibles via le chat."],
-          ["Google Maps", "La carte intégrée est chargée depuis les serveurs de Google, qui peut enregistrer votre adresse IP selon sa propre politique."],
+          ["Sous-traitants", "Resend achemine les e-mails du formulaire et Anthropic génère les réponses de Sara. Ces données ne sont ni vendues ni utilisées à des fins publicitaires."],
+          ["Durée de conservation", "Les messages sont conservés uniquement le temps nécessaire pour répondre et assurer le suivi du rendez-vous, puis supprimés selon la procédure interne du salon."],
+          ["L'assistante Sara", "Les conversations sont transmises à Anthropic pour générer la réponse. N'envoyez pas d'informations médicales ou financières sensibles via le chat."],
+          ["Google Maps", "Google Maps ne se charge qu'après votre choix de l'afficher. Google peut alors enregistrer votre adresse IP selon sa propre politique."],
           ["Vos droits", `Vous pouvez demander l'accès, la rectification ou la suppression de vos données à ${BUSINESS.email} ou par téléphone au ${BUSINESS.phoneDisplay}.`],
         ],
   };
@@ -104,7 +114,7 @@ export default function PrivacyPage({ params }: { params: { locale: Locale } }) 
               {t.title}
             </h1>
             <p className="meta mt-6 text-espresso-muted">
-              {t.updated} : 2026-08-07
+              {t.updated} : 2026-08-09
             </p>
 
             <div className="mt-12 space-y-10">

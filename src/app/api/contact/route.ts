@@ -5,24 +5,15 @@ import {
   hasErrors,
   type ContactPayload,
 } from "@/lib/contactSchema";
+import { rateLimit } from "@/lib/rateLimit";
+import {
+  acceptsJson,
+  bodyIsTooLarge,
+  getClientIp,
+  hasTrustedOrigin,
+} from "@/lib/requestSecurity";
 
 type Locale = "fr" | "en" | "ar";
-
-/* Simple in-memory rate limit. Good enough to stop casual abuse; it resets on
-   redeploy and is per-instance, so if this site ever gets real spam pressure
-   move it to Vercel KV / Upstash. */
-const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 3;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear(); // crude bound on memory
-  return recent.length > MAX_PER_WINDOW;
-}
 
 const NOT_CONFIGURED: Record<Locale, string> = {
   fr: `L'envoi par e-mail n'est pas encore activé. Écrivez-nous sur WhatsApp ou appelez le ${BUSINESS.phoneDisplay} — nous répondons vite.`,
@@ -31,13 +22,23 @@ const NOT_CONFIGURED: Record<Locale, string> = {
 };
 
 export async function POST(req: NextRequest) {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    req.headers.get("x-real-ip") ??
-    "unknown";
+  const requestId = crypto.randomUUID();
+  if (!hasTrustedOrigin(req)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+  if (!acceptsJson(req)) {
+    return NextResponse.json({ error: "unsupported_media_type" }, { status: 415 });
+  }
+  if (bodyIsTooLarge(req, 8_192)) {
+    return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
+  }
 
-  if (rateLimited(ip)) {
-    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  const limit = await rateLimit("contact-minute", getClientIp(req), 3, 60);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "rate_limited" },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } }
+    );
   }
 
   let body: Partial<ContactPayload> & { locale?: Locale };
@@ -80,10 +81,8 @@ export async function POST(req: NextRequest) {
      telling a client "message sent" when nothing was sent means real enquiries
      vanish silently. Fail loudly and hand them a channel that works. */
   if (!apiKey || !from) {
-    console.warn(
-      "[contact] RESEND_API_KEY/CONTACT_FROM_EMAIL not set — enquiry not delivered:",
-      JSON.stringify(payload)
-    );
+    // Never log the payload: it contains a name, phone number and possibly email.
+    console.warn("[contact] mail transport not configured", { requestId });
     return NextResponse.json(
       { error: "not_configured", message: NOT_CONFIGURED[locale] },
       { status: 503 }
@@ -115,17 +114,23 @@ export async function POST(req: NextRequest) {
           payload.message,
         ].join("\n"),
       }),
+      signal: AbortSignal.timeout(10_000),
     });
 
     if (!res.ok) {
-      const detail = await res.text();
-      console.error("[contact] Resend rejected the message:", res.status, detail);
+      console.error("[contact] Resend rejected the message", {
+        requestId,
+        status: res.status,
+      });
       return NextResponse.json({ error: "send_failed" }, { status: 502 });
     }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("[contact] transport error:", err);
+    console.error("[contact] transport error", {
+      requestId,
+      error: err instanceof Error ? err.name : "unknown",
+    });
     return NextResponse.json({ error: "send_failed" }, { status: 502 });
   }
 }

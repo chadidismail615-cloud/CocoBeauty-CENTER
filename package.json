@@ -6,14 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint . --max-warnings=0",
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/lib/contactSchema.test.js .test-dist/lib/useOpenStatus.test.js",
+    "typecheck": "tsc --noEmit",
+    "audit:prod": "npm audit --omit=dev"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.102.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.17.0",
-    "next": "14.2.35",
+    "next": "^16.3.0",
     "react": "^18",
     "react-dom": "^18"
   },
@@ -21,10 +24,13 @@
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.35",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.0",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
+  },
+  "overrides": {
+    "brace-expansion": "1.1.18"
   }
 }

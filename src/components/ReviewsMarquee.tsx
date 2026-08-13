@@ -1,5 +1,5 @@
 "use client";
-import { REVIEWS } from "@/data/reviewsData";
+import { GOOGLE_RATING, GOOGLE_REVIEWS_URL, REVIEWS } from "@/data/reviewsData";
 import { getDict } from "@/i18n/dictionaries";
 import type { Locale } from "@/lib/business";
 
@@ -20,7 +20,17 @@ export default function ReviewsMarquee({ locale }: { locale: Locale }) {
           >
             {d.reviews.title}
           </h2>
-          <p className="text-espresso-muted text-sm max-w-xs">{d.reviews.sub}</p>
+          <div className="text-end">
+            <p className="text-espresso-muted text-sm max-w-xs">{d.reviews.sub}</p>
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block text-sm font-medium text-cherry underline underline-offset-4 focus-ring"
+            >
+              {GOOGLE_RATING.value}/5 · {GOOGLE_RATING.count} avis Google ↗
+            </a>
+          </div>
         </div>
       </div>
 
@@ -38,18 +48,25 @@ export default function ReviewsMarquee({ locale }: { locale: Locale }) {
                   </div>
                   <div>
                     <div className="text-sm text-espresso">{r.name}</div>
-                    <div className="meta text-espresso-muted">
-                      {r.service}
-                    </div>
+                    <div className="meta text-espresso-muted">{r.relativeDate}</div>
                   </div>
-                  <div className="ml-auto text-bronze-text text-xs tracking-wider">★★★★★</div>
+                  <div className="ml-auto text-bronze-text text-xs tracking-wider" aria-label={`${r.rating} sur 5`}>
+                    {"★".repeat(r.rating)}
+                  </div>
                 </div>
                 <p
                   className="font-serif italic text-espresso-soft leading-relaxed text-[17px]"
-                  dir={r.locale === "ar" ? "rtl" : "ltr"}
                 >
-                  “{r.quote}”
+                  “{r.excerpt}”
                 </p>
+                <a
+                  href={GOOGLE_REVIEWS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-block meta text-cherry underline underline-offset-4 focus-ring"
+                >
+                  Voir sur Google ↗
+                </a>
               </article>
             ))}
           </div>

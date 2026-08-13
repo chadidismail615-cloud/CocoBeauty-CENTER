@@ -22,6 +22,12 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const closeDialog = useCallback(() => {
+    setOpen(false);
+    window.setTimeout(() => triggerRef.current?.focus(), 0);
+  }, []);
 
   // Allow other components (the hero link) to open the widget.
   useEffect(() => onSaraOpen(() => setOpen(true)), []);
@@ -31,11 +37,27 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
     if (!open) return;
     inputRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closeDialog();
+      if (e.key === "Tab" && panelRef.current) {
+        const focusable = Array.from(
+          panelRef.current.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, closeDialog]);
 
   // Keep the transcript pinned to the newest message.
   useEffect(() => {
@@ -81,6 +103,7 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
     <>
       {/* ---------- Floating trigger ---------- */}
       <motion.button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         initial={{ opacity: 0, y: 20 }}
@@ -121,7 +144,7 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
+              onClick={closeDialog}
               className="fixed inset-0 z-50 bg-espresso/20 backdrop-blur-[2px] sm:bg-transparent sm:backdrop-blur-0"
               aria-hidden="true"
             />
@@ -153,7 +176,7 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
+                  onClick={closeDialog}
                   aria-label={d.sara.close}
                   className="ms-auto p-2 -me-2 text-espresso-muted hover:text-espresso transition-colors focus-ring rounded-full"
                 >
@@ -248,6 +271,7 @@ export default function SaraChatWidget({ locale }: { locale: Locale }) {
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={d.sara.placeholder}
                     autoComplete="off"
+                    maxLength={800}
                     disabled={pending}
                     className="flex-1 min-w-0 rounded-full border border-bronze/25 bg-linen-card/70 px-5 py-3 text-sm text-espresso placeholder:text-espresso-muted/70 focus:border-cherry/50 focus:outline-none transition-colors disabled:opacity-60"
                   />

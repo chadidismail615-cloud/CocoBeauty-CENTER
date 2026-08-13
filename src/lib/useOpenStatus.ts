@@ -10,7 +10,43 @@ const toMinutes = (t: string) => {
 
 export type OpenStatus =
   | { ready: false }
-  | { ready: true; isOpen: boolean; opensAt: string; closesAt: string };
+  | { ready: true; isOpen: boolean; opensAt: string; closesAt: string; opensToday: boolean };
+
+const DAY_INDEX: Record<string, number> = {
+  Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6,
+};
+
+export function getCasablancaStatus(now: Date): Exclude<OpenStatus, { ready: false }> {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Africa/Casablanca",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const value = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  const day = DAY_INDEX[value("weekday")];
+  const nowMin = Number(value("hour")) * 60 + Number(value("minute"));
+  const today = BUSINESS.hours[day];
+  const isOpen = nowMin >= toMinutes(today.open) && nowMin < toMinutes(today.close);
+
+  if (isOpen) {
+    return { ready: true, isOpen: true, opensAt: today.open, closesAt: today.close, opensToday: true };
+  }
+  if (nowMin < toMinutes(today.open)) {
+    return { ready: true, isOpen: false, opensAt: today.open, closesAt: today.close, opensToday: true };
+  }
+
+  for (let offset = 1; offset <= 7; offset += 1) {
+    const next = BUSINESS.hours[(day + offset) % 7];
+    if (next) {
+      return { ready: true, isOpen: false, opensAt: next.open, closesAt: next.close, opensToday: false };
+    }
+  }
+
+  return { ready: true, isOpen: false, opensAt: "", closesAt: "", opensToday: false };
+}
 
 /**
  * Live open/closed state from BUSINESS.hours.
@@ -23,24 +59,15 @@ export function useOpenStatus(): OpenStatus {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    setNow(new Date());
+    const first = window.setTimeout(() => setNow(new Date()), 0);
     const id = setInterval(() => setNow(new Date()), 30_000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
   }, []);
 
   if (!now) return { ready: false };
 
-  const day = now.getDay();
-  const today = BUSINESS.hours[day];
-  const tomorrow = BUSINESS.hours[(day + 1) % 7];
-  const nowMin = now.getHours() * 60 + now.getMinutes();
-  const isOpen =
-    !!today && nowMin >= toMinutes(today.open) && nowMin < toMinutes(today.close);
-
-  return {
-    ready: true,
-    isOpen,
-    opensAt: tomorrow.open,
-    closesAt: today?.close ?? "",
-  };
+  return getCasablancaStatus(now);
 }

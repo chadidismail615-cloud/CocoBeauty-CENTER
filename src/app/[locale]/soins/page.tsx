@@ -32,14 +32,16 @@ const HUB_SEO = {
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const s = HUB_SEO[params.locale] ?? HUB_SEO.fr;
+  const { locale: rawLocale } = await params;
+  const locale: Locale = LOCALES.includes(rawLocale as Locale) ? (rawLocale as Locale) : "fr";
+  const s = HUB_SEO[locale] ?? HUB_SEO.fr;
   return {
     title: s.title,
     description: s.description,
     alternates: {
-      canonical: `/${params.locale}/soins`,
+      canonical: `/${locale}/soins`,
       languages: {
         fr: "/fr/soins",
         en: "/en/soins",
@@ -51,15 +53,16 @@ export async function generateMetadata({
       title: s.title,
       description: s.description,
       type: "website",
-      locale: params.locale,
+      locale,
       siteName: BUSINESS.name,
     },
   };
 }
 
-export default function SoinsHub({ params }: { params: { locale: Locale } }) {
-  if (!LOCALES.includes(params.locale)) notFound();
-  const { locale } = params;
+export default async function SoinsHub({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  if (!LOCALES.includes(rawLocale as Locale)) notFound();
+  const locale = rawLocale as Locale;
   const d = getDict(locale);
 
   return (

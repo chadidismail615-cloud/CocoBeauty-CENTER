@@ -13,20 +13,22 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-export default function LocaleHome({ params }: { params: { locale: Locale } }) {
-  if (!LOCALES.includes(params.locale)) notFound();
+export default async function LocaleHome({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: rawLocale } = await params;
+  if (!LOCALES.includes(rawLocale as Locale)) notFound();
+  const locale = rawLocale as Locale;
   return (
     <>
-      <HeaderNavbar locale={params.locale} />
+      <HeaderNavbar locale={locale} />
       <main id="main-content">
-        <HeroSection locale={params.locale} />
-        <ServiceList locale={params.locale} />
-        <BeforeAfterReveal locale={params.locale} />
-        <TeamSection locale={params.locale} />
-        <ReviewsMarquee locale={params.locale} />
-        <ContactMap locale={params.locale} />
+        <HeroSection locale={locale} />
+        <ServiceList locale={locale} />
+        <BeforeAfterReveal locale={locale} />
+        <TeamSection locale={locale} />
+        <ReviewsMarquee locale={locale} />
+        <ContactMap locale={locale} />
       </main>
-      <Footer locale={params.locale} />
+      <Footer locale={locale} />
     </>
   );
 }

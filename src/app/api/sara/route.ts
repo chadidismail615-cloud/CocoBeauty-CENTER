@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { TREATMENTS } from "@/data/treatments";
 import { BUSINESS } from "@/lib/business";
+import { rateLimit } from "@/lib/rateLimit";
+import {
+  acceptsJson,
+  bodyIsTooLarge,
+  getClientIp,
+  hasTrustedOrigin,
+} from "@/lib/requestSecurity";
 
 type Locale = "fr" | "en" | "ar";
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -46,6 +53,30 @@ Rules:
 }
 
 export async function POST(req: NextRequest) {
+  const requestId = crypto.randomUUID();
+  if (!hasTrustedOrigin(req)) {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
+  if (!acceptsJson(req)) {
+    return NextResponse.json({ error: "unsupported_media_type" }, { status: 415 });
+  }
+  if (bodyIsTooLarge(req, 16_384)) {
+    return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
+  }
+
+  const ip = getClientIp(req);
+  const [minute, day] = await Promise.all([
+    rateLimit("sara-minute", ip, 10, 60),
+    rateLimit("sara-day", ip, 60, 86_400),
+  ]);
+  const blocked = !minute.allowed ? minute : !day.allowed ? day : null;
+  if (blocked) {
+    return NextResponse.json(
+      { error: "rate_limited", reply: FALLBACK.fr },
+      { status: 429, headers: { "Retry-After": String(blocked.retryAfter) } }
+    );
+  }
+
   let body: { messages?: ChatMessage[]; locale?: Locale };
   try {
     body = await req.json();
@@ -80,12 +111,15 @@ export async function POST(req: NextRequest) {
   try {
     const Anthropic = (await import("@anthropic-ai/sdk")).default;
     const client = new Anthropic({ apiKey });
-    const msg = await client.messages.create({
-      model: "claude-haiku-4-5-20251001",
-      max_tokens: 300,
-      system: systemPrompt(locale),
-      messages,
-    });
+    const msg = await client.messages.create(
+      {
+        model: "claude-haiku-4-5-20251001",
+        max_tokens: 300,
+        system: systemPrompt(locale),
+        messages,
+      },
+      { signal: AbortSignal.timeout(12_000) }
+    );
     const reply = msg.content
       .map((c) => (c.type === "text" ? c.text : ""))
       .join("")
@@ -96,7 +130,10 @@ export async function POST(req: NextRequest) {
       source: reply ? "llm" : "fallback",
     });
   } catch (err) {
-    console.error("[sara] model call failed:", err);
+    console.error("[sara] model call failed", {
+      requestId,
+      error: err instanceof Error ? err.name : "unknown",
+    });
     return NextResponse.json({ reply: FALLBACK[locale], source: "fallback" });
   }
 }

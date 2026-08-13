@@ -24,10 +24,50 @@ html {
 }
 
 body {
-  background: var(--linen);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(176, 133, 133, 0.07), transparent 36%),
+    linear-gradient(180deg, #faf7f2 0%, #f3ede2 48%, #faf7f2 100%);
+  background-attachment: fixed;
   color: var(--espresso);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* The client requested a 25% wider desktop overview. CSS zoom keeps normal
+   document flow (including fixed navigation) while leaving tablet/mobile at
+   their accessible native scale. */
+@media (min-width: 1024px) {
+  body {
+    zoom: 0.75;
+  }
+}
+
+.hero-video-media {
+  object-position: 64% center;
+}
+
+.hero-video-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(250, 247, 242, 0.97) 0%,
+      rgba(250, 247, 242, 0.91) 30%,
+      rgba(250, 247, 242, 0.64) 50%,
+      rgba(250, 247, 242, 0.20) 74%,
+      rgba(250, 247, 242, 0.08) 100%
+    );
+}
+
+@media (max-width: 767px) {
+  .hero-video-media {
+    object-position: 58% center;
+  }
+
+  .hero-video-overlay {
+    background:
+      linear-gradient(180deg, rgba(250, 247, 242, 0.74) 0%, rgba(250, 247, 242, 0.55) 42%, rgba(250, 247, 242, 0.92) 100%),
+      linear-gradient(90deg, rgba(250, 247, 242, 0.88) 0%, rgba(250, 247, 242, 0.48) 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,7 +108,7 @@ body {
 
   /* Uppercase metadata treatment used across nav, badges and data bars. */
   .meta {
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1;
     letter-spacing: 0.2em;
     text-transform: uppercase;

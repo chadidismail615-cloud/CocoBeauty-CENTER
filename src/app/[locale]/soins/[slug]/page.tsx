@@ -8,7 +8,7 @@ import HeaderNavbar from "@/components/HeaderNavbar";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Footer from "@/components/Footer";
 
-type Params = { locale: Locale; slug: string };
+type Params = { locale: string; slug: string };
 
 export function generateStaticParams() {
   return LOCALES.flatMap((locale) =>
@@ -19,11 +19,14 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Params;
+  params: Promise<Params>;
 }): Promise<Metadata> {
-  const t = getTreatmentBySlug(params.slug);
+  const paramsValue = await params;
+  const t = getTreatmentBySlug(paramsValue.slug);
   if (!t) return {};
-  const locale = LOCALES.includes(params.locale) ? params.locale : "fr";
+  const locale: Locale = LOCALES.includes(paramsValue.locale as Locale)
+    ? (paramsValue.locale as Locale)
+    : "fr";
   const name = t.name[locale];
   const city = locale === "ar" ? "الدار البيضاء" : "Casablanca";
   // Duration is stored in French/English shorthand ("90 min", "3 h") — localize the unit
@@ -54,12 +57,13 @@ export async function generateMetadata({
   };
 }
 
-export default function TreatmentPage({ params }: { params: Params }) {
-  if (!LOCALES.includes(params.locale)) notFound();
-  const treatment = getTreatmentBySlug(params.slug);
+export default async function TreatmentPage({ params }: { params: Promise<Params> }) {
+  const paramsValue = await params;
+  if (!LOCALES.includes(paramsValue.locale as Locale)) notFound();
+  const treatment = getTreatmentBySlug(paramsValue.slug);
   if (!treatment) notFound();
 
-  const { locale } = params;
+  const locale = paramsValue.locale as Locale;
   const d = getDict(locale);
   const name = treatment.name[locale];
   const related = TREATMENTS.filter(

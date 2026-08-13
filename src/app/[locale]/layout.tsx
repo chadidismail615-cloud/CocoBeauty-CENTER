@@ -69,23 +69,28 @@ const SEO = {
 export async function generateMetadata({
   params,
 }: {
-  params: { locale: Locale };
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const s = SEO[params.locale] ?? SEO.fr;
+  const { locale: rawLocale } = await params;
+  const locale: Locale = LOCALES.includes(rawLocale as Locale) ? (rawLocale as Locale) : "fr";
+  const s = SEO[locale] ?? SEO.fr;
   return {
     metadataBase: new URL("https://cocobeautybar.ma"),
     title: { default: s.title, template: "%s · Coco Beauty Bar" },
     description: s.description,
     keywords: s.kw as unknown as string[],
     alternates: {
-      canonical: `/${params.locale}`,
+      canonical: `/${locale}`,
       languages: { fr: "/fr", en: "/en", ar: "/ar", "x-default": "/fr" },
     },
     openGraph: {
       title: s.title,
       description: s.description,
       type: "website",
-      locale: params.locale,
+      locale: locale === "fr" ? "fr_MA" : locale === "ar" ? "ar_MA" : "en_US",
+      alternateLocale: ["fr_MA", "en_US", "ar_MA"].filter(
+        (value) => value !== (locale === "fr" ? "fr_MA" : locale === "ar" ? "ar_MA" : "en_US")
+      ),
       siteName: BUSINESS.name,
       // Images are injected automatically from [locale]/opengraph-image.tsx.
     },
@@ -109,20 +114,22 @@ export async function generateMetadata({
  *
  * `/` never reaches a page here — middleware.ts redirects it to /{locale}.
  */
-export default function LocaleLayout({
+export default async function LocaleLayout({
   children,
   params,
 }: {
   children: React.ReactNode;
-  params: { locale: Locale };
+  params: Promise<{ locale: string }>;
 }) {
-  if (!LOCALES.includes(params.locale)) notFound();
-  const dict = getDict(params.locale);
-  const s = SEO[params.locale] ?? SEO.fr;
+  const { locale: rawLocale } = await params;
+  if (!LOCALES.includes(rawLocale as Locale)) notFound();
+  const locale = rawLocale as Locale;
+  const dict = getDict(locale);
+  const s = SEO[locale] ?? SEO.fr;
 
   return (
     <html
-      lang={params.locale}
+      lang={locale}
       dir={dict.dir}
       className={`${display.variable} ${body.variable}`}
     >
@@ -138,9 +145,9 @@ export default function LocaleLayout({
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10 bg-linen-wash"
         />
-        <JsonLd locale={params.locale} />
+        <JsonLd locale={locale} />
         <div className="relative z-10">{children}</div>
-        <SaraChatWidget locale={params.locale} />
+        <SaraChatWidget locale={locale} />
       </body>
     </html>
   );

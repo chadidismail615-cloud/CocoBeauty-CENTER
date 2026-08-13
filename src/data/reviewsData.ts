@@ -1,121 +1,72 @@
-// ⚠️ ILLUSTRATIVE PLACEHOLDER CONTENT — NOT REAL CUSTOMER REVIEWS.
-//
-// These entries are written to represent the *kind* of feedback the salon aims for.
-// They are NOT verbatim quotes from real clients and must never be presented as such.
-// Presenting invented testimonials as genuine reviews is both a trust problem and a
-// legal/advertising-standards risk (and fake review schema violates Google's policy).
-//
-// BEFORE LAUNCH: replace this array with real, permissioned reviews — ideally pulled
-// live from the Google Business Profile via the Places API — and only then re-enable
-// `aggregateRating` in JsonLd.tsx.
+/**
+ * Public Google reviews verified against the Coco Beauty Bar Casablanca profile
+ * on 2026-08-09. Keep excerpts short and link back to the source profile.
+ */
 export type Review = {
   id: string;
   name: string;
   initials: string;
-  locale: "fr" | "en" | "ar";
-  rating: 5;
-  quote: string;
-  service: string;
-  date: string;
-  /** Marks copy as illustrative until real reviews are wired in. */
-  sample: true;
+  rating: 1 | 2 | 3 | 4 | 5;
+  excerpt: string;
+  relativeDate: string;
 };
+
+export const GOOGLE_REVIEWS_URL =
+  "https://www.google.com/maps?cid=7761090395654282678";
+
+export const GOOGLE_RATING = {
+  value: "4.7",
+  count: 354,
+  verifiedAt: "2026-08-09",
+} as const;
 
 export const REVIEWS: Review[] = [
   {
-    id: "r-01",
-    name: "Salma B.",
-    initials: "SB",
-    locale: "fr",
+    id: "google-ambre",
+    name: "Ambre",
+    initials: "A",
     rating: 5,
-    quote:
-      "La manucure russe ici est sans comparaison à Casa. Précision millimétrique, le vernis tient impeccablement trois semaines. L'accueil est d'une élégance rare.",
-    service: "Manucure Russe",
-    date: "2026-03",
-    sample: true,
+    excerpt: "L’accueil est chaleureux, l’équipe est douce et professionnelle.",
+    relativeDate: "Il y a 4 semaines",
   },
   {
-    id: "r-02",
-    name: "Yasmine A.",
-    initials: "YA",
-    locale: "fr",
+    id: "google-jessica-cendoya",
+    name: "Jessica Cendoya",
+    initials: "JC",
     rating: 5,
-    quote:
-      "Un endroit minimaliste, lumineux, où l'on se sent vraiment cocoonée. J'ai fait le lash lift, résultat naturel pendant six semaines. Mon nouveau rendez-vous fixe.",
-    service: "Lash Lift",
-    date: "2026-02",
-    sample: true,
+    excerpt: "Une équipe minutieuse et attentive, pour un résultat soigné.",
+    relativeDate: "Il y a un mois",
   },
   {
-    id: "r-03",
-    name: "Imane R.",
-    initials: "IR",
-    locale: "fr",
+    id: "google-chemsy",
+    name: "Chemsy",
+    initials: "C",
     rating: 5,
-    quote:
-      "Le nail art est un travail d'orfèvre. J'ai apporté une photo Pinterest, elles l'ont reproduit à l'identique. Salon premium, propre, parfumé, tout est pensé.",
-    service: "Nail Art",
-    date: "2026-01",
-    sample: true,
+    excerpt: "L’équipe est toujours accueillante, le résultat est impeccable.",
+    relativeDate: "Il y a 2 semaines",
   },
   {
-    id: "r-04",
-    name: "Hiba M.",
-    initials: "HM",
-    locale: "ar",
+    id: "google-ghalia-benrahal",
+    name: "Ghalia Benrahal",
+    initials: "GB",
     rating: 5,
-    quote:
-      "أفضل صالون في الدار البيضاء لـ Manucure Russe. النظافة، الدقة، الذوق الراقي — كل شيء على أعلى مستوى.",
-    service: "Manucure Russe",
-    date: "2025-12",
-    sample: true,
+    excerpt: "Accueil chaleureux. Prestation professionnelle et salon très propre.",
+    relativeDate: "Il y a 4 semaines",
   },
   {
-    id: "r-05",
-    name: "Léa C.",
-    initials: "LC",
-    locale: "en",
+    id: "google-aya-elattar",
+    name: "Aya Elattar",
+    initials: "AE",
     rating: 5,
-    quote:
-      "Honestly the cleanest, calmest beauty bar I've been to in Morocco. The Russian manicure technique is the real deal — my cuticles have never looked this refined.",
-    service: "Manucure Russe",
-    date: "2025-11",
-    sample: true,
+    excerpt: "Les esthéticiennes travaillent très minutieusement.",
+    relativeDate: "Il y a 3 mois",
   },
   {
-    id: "r-06",
-    name: "Nora E.",
-    initials: "NE",
-    locale: "fr",
+    id: "google-renee-mahfoda",
+    name: "Renee Mahfoda",
+    initials: "RM",
     rating: 5,
-    quote:
-      "Pédicure médicale impeccable, un vrai soin thérapeutique. L'équipe est diplômée, on sent le sérieux dès l'entrée. Prix premium mais entièrement justifié.",
-    service: "Medical Pedicure",
-    date: "2025-10",
-    sample: true,
-  },
-  {
-    id: "r-07",
-    name: "Soukaina T.",
-    initials: "ST",
-    locale: "fr",
-    rating: 5,
-    quote:
-      "Soin visage éclat avant mon mariage — peau lumineuse, pores resserrés, aucune irritation. Elles connaissent vraiment les peaux maghrébines.",
-    service: "Soin Visage Éclat",
-    date: "2025-09",
-    sample: true,
-  },
-  {
-    id: "r-08",
-    name: "Amina K.",
-    initials: "AK",
-    locale: "ar",
-    rating: 5,
-    quote:
-      "تجربة فاخرة من الباب إلى الباب. الموقع أمام عيادة بدر، سهل الوصول، والديكور هادئ جداً. أنصح بشدة.",
-    service: "VIP Package",
-    date: "2025-08",
-    sample: true,
+    excerpt: "Le personnel est expérimenté et tellement gentil.",
+    relativeDate: "Il y a 9 mois",
   },
 ];

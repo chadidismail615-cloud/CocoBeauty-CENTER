@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { BUSINESS } from "@/lib/business";
 import OpenStatusBadge from "./OpenStatusBadge";
 import { getDict } from "@/i18n/dictionaries";
@@ -7,6 +8,12 @@ import ContactForm from "./ContactForm";
 
 export default function ContactMap({ locale }: { locale: Locale }) {
   const d = getDict(locale);
+  const [mapLoaded, setMapLoaded] = useState(false);
+  const mapCopy = {
+    fr: { load: "Afficher la carte Google", privacy: "La carte ne charge Google qu’après votre accord.", directions: "Itinéraire" },
+    en: { load: "Load Google Map", privacy: "Google Maps loads only after you choose to view it.", directions: "Directions" },
+    ar: { load: "عرض خريطة Google", privacy: "لن يتم تحميل خريطة Google إلا بعد موافقتك.", directions: "الاتجاهات" },
+  }[locale];
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
     BUSINESS.address.full + " " + BUSINESS.address.landmark
   )}&output=embed`;
@@ -61,14 +68,29 @@ export default function ContactMap({ locale }: { locale: Locale }) {
 
         <div className="lg:col-span-7">
           <div className="relative rounded-3xl overflow-hidden ring-1 ring-cherry/20 h-[420px] md:h-[520px]">
-            <iframe
-              src={mapSrc}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 w-full h-full"
-              style={{ filter: "saturate(0.85) contrast(1.02)" }}
-              title="Coco Beauty Bar map"
-            />
+            {mapLoaded ? (
+              <iframe
+                src={mapSrc}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="absolute inset-0 w-full h-full"
+                style={{ filter: "saturate(0.85) contrast(1.02)" }}
+                title={`${BUSINESS.name} — Google Maps`}
+              />
+            ) : (
+              <div className="absolute inset-0 grid place-items-center bg-linen-deep p-8 text-center">
+                <div>
+                  <p className="text-sm text-espresso-muted">{mapCopy.privacy}</p>
+                  <button
+                    type="button"
+                    onClick={() => setMapLoaded(true)}
+                    className="mt-5 rounded-full bg-cherry px-6 py-3 meta text-linen focus-ring"
+                  >
+                    {mapCopy.load}
+                  </button>
+                </div>
+              </div>
+            )}
             <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#FAF5EC]/30 via-transparent to-[#FAF5EC]/10" />
             <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between glass-light rounded-2xl px-5 py-3">
               <div className="meta text-espresso">
@@ -79,7 +101,7 @@ export default function ContactMap({ locale }: { locale: Locale }) {
                 target="_blank" rel="noopener noreferrer"
                 className="meta text-bronze-text hover:text-espresso transition"
               >
-                Itinéraire →
+                {mapCopy.directions} →
               </a>
             </div>
           </div>

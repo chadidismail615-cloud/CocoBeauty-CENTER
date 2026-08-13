@@ -1,74 +1,89 @@
 "use client";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { getDict } from "@/i18n/dictionaries";
 import type { Locale } from "@/lib/business";
 
+const COPY = {
+  fr: { before: "Avant", after: "Après", note: "Démonstration visuelle — les photos authentiques du salon remplaceront ces illustrations." },
+  en: { before: "Before", after: "After", note: "Visual demonstration — authentic salon photos will replace these illustrations." },
+  ar: { before: "قبل", after: "بعد", note: "عرض توضيحي — ستستبدل صور الصالون الحقيقية هذه الصور المؤقتة." },
+} as const;
+
 export default function BeforeAfterReveal({ locale }: { locale: Locale }) {
   const d = getDict(locale);
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(50);
-  const [dragging, setDragging] = useState(false);
-  const clipPath = useTransform(x, (v) => `polygon(0 0, ${v}% 0, ${v}% 100%, 0 100%)`);
-  const left = useTransform(x, (v) => `${v}%`);
-
-  const move = (clientX: number) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    x.set(Math.max(2, Math.min(98, pct)));
-  };
+  const copy = COPY[locale];
+  const [position, setPosition] = useState(50);
 
   return (
     <section className="relative py-32 md:py-48">
-      <div className="max-w-[1320px] mx-auto px-6 md:px-10">
-        <div className="max-w-2xl mb-14 md:mb-20">
-          <div className="flex items-center gap-3 mb-5">
-            <span className="h-px w-10 bg-bronze" />
+      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
+        <div className="mb-14 max-w-2xl md:mb-20">
+          <div className="mb-5 flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-10 bg-bronze" />
             <span className="meta text-bronze-text">{d.reveal.eyebrow}</span>
           </div>
           <h2
-            className="font-serif italic text-espresso leading-[0.95] tracking-editorial"
+            className="font-serif italic leading-[0.95] tracking-editorial text-espresso"
             style={{ fontSize: "clamp(2.2rem, 4.6vw, 4.2rem)" }}
           >
             {d.reveal.title}
           </h2>
-          <p className="mt-5 text-espresso-muted text-base md:text-lg max-w-md">{d.reveal.sub}</p>
+          <p className="mt-5 max-w-md text-base text-espresso-muted md:text-lg">{d.reveal.sub}</p>
+          <p className="mt-3 max-w-xl text-xs leading-relaxed text-espresso-muted">{copy.note}</p>
         </div>
 
-        <div
-          ref={ref}
-          onPointerDown={(e) => { setDragging(true); move(e.clientX); }}
-          onPointerMove={(e) => dragging && move(e.clientX)}
-          onPointerUp={() => setDragging(false)}
-          onPointerLeave={() => setDragging(false)}
-          className="relative w-full aspect-[16/10] md:aspect-[21/9] rounded-3xl overflow-hidden cursor-ew-resize ring-1 ring-cherry/20 select-none"
-        >
+        <div className="relative aspect-[4/5] w-full select-none overflow-hidden rounded-3xl ring-1 ring-cherry/20 sm:aspect-[16/10] md:aspect-[21/9]">
           <Image
             src="https://images.unsplash.com/photo-1604948501466-4e9c339b9c24?auto=format&fit=crop&w=1600&q=80"
-            alt="Avant — ongles naturels sans soin"
+            alt={`${copy.before} — illustration de manucure`}
             fill
             sizes="(max-width: 768px) 100vw, 1320px"
-            className="object-cover"
-            style={{ filter: "grayscale(0.55) brightness(0.92) contrast(1.02)" }}
+            className="object-cover grayscale-[0.45] brightness-90"
           />
-          <motion.div style={{ clipPath }} className="absolute inset-0">
+          <div
+            className="absolute inset-0 overflow-hidden"
+            style={{ clipPath: `polygon(0 0, ${position}% 0, ${position}% 100%, 0 100%)` }}
+          >
             <Image
               src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=80"
-              alt="Après — manucure russe finition miroir Coco Beauty Bar"
+              alt={`${copy.after} — illustration de manucure`}
               fill
               sizes="(max-width: 768px) 100vw, 1320px"
               className="object-cover"
             />
-          </motion.div>
-          <motion.div style={{ left }} className="absolute top-0 bottom-0 -translate-x-1/2 w-px bg-bronze pointer-events-none">
-            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-14 h-14 rounded-full glass-light flex items-center justify-center text-velvet">
-              <span className="text-xs tracking-whisper">←→</span>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 w-px -translate-x-1/2 bg-bronze"
+            style={{ left: `${position}%` }}
+          >
+            <div className="absolute top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full glass-light text-velvet">
+              <span className="text-xs tracking-whisper">↔</span>
             </div>
-          </motion.div>
-          <div className="absolute top-4 left-4 meta text-white/85 bg-black/35 backdrop-blur px-3 py-1.5 rounded-full">Before</div>
-          <div className="absolute top-4 right-4 meta text-[#F1DFBE] bg-black/35 backdrop-blur px-3 py-1.5 rounded-full">After</div>
+          </div>
+
+          <label htmlFor="before-after-slider" className="sr-only">
+            {copy.before} — {copy.after}
+          </label>
+          <input
+            id="before-after-slider"
+            type="range"
+            min="2"
+            max="98"
+            value={position}
+            onChange={(event) => setPosition(Number(event.target.value))}
+            className="absolute inset-0 z-10 h-full w-full cursor-ew-resize opacity-0"
+          />
+
+          <div className="pointer-events-none absolute left-4 top-4 z-20 rounded-full bg-black/40 px-3 py-1.5 meta text-white">
+            {copy.before}
+          </div>
+          <div className="pointer-events-none absolute right-4 top-4 z-20 rounded-full bg-black/40 px-3 py-1.5 meta text-[#F1DFBE]">
+            {copy.after}
+          </div>
         </div>
       </div>
     </section>
